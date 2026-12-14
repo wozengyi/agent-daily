@@ -1,7 +1,946 @@
 {
   "year": "2026",
-  "count": 35866,
+  "count": 35898,
   "papers": [
+    {
+      "pid": "2612.09980",
+      "title": "RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench",
+      "abstract": "Generalist manipulation policies -- vision-language-action models (VLAs), world action models (WAMs) and, increasingly, vision-language models (VLMs) acting as policies -- are now ranked on purely simulated benchmarks. Two questions are left open: do these simulated scores transfer to the real robot, and are policies with very different inference speeds compared fairly? We present RoboShadow, a benchmark whose simulator is the calibrated shadow of a real dual-arm workbench. We calibrate the workbench, teleoperate real tasks, and rebuild them in simulation with an agentic real-to-sim pipeline that matches the recorded trajectories frame by frame, while hardware-consistent joint limits keep simulated motion executable on the real arms. On this simulator we design 51 bimanual RS-Exam tasks, 17 task families at three levels, that emphasize millimeter precision, time-critical dynamics, semantics, memory, and tools and deformables, and that shrink the provided demonstrations from 50 to 5 to none. Policies are judged only from measured physical state, under a wall-clock-aligned protocol that charges inference time to the simulated clock. This gives the first paired sim-real evaluation of frontier VLM policies alongside VLAs and WAMs. On the nine RS-Real tasks, real and simulated success rates correlate with r=0.98 across six policies, and scores on their RS-Shadow copies predict those on RS-Exam (r=0.99 over six VLM policies). Eleven fine-tuned VLAs and WAMs are far from solving RoboShadow: the best succeeds in 12.6% of episodes with 50 demonstrations per task, in 1.2% with 5 and never without, while the best zero-shot VLM policy reaches 47.1% over all levels. Speed turns out to be a capability: running GPT-6-Astra at its ultrafast instead of its typical speed raises the success rate from 20.1% to 31.5%. All tasks, assets and evaluation code will be released at https://cscg.fit/roboshadow/",
+      "date": "2026-12-06",
+      "authors": [
+        "Jia-Peng Zhang",
+        "Kui Huang",
+        "Kejin Wang",
+        "Dong Han",
+        "Geng-Chen Cao",
+        "Dong-Yang Li",
+        "Tuo Chen",
+        "Zi-Xuan Zhu",
+        "Song-Hai Zhang",
+        "Meng-Hao Guo",
+        "Shi-Min Hu"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09980",
+      "pdf": "https://arxiv.org/pdf/2612.09980.pdf",
+      "id": "arxiv:2612.09980",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "VLM Training",
+        "Evaluation",
+        "Fine-tuning"
+      ],
+      "tags": [
+        "VLM Training",
+        "Evaluation",
+        "Fine-tuning"
+      ],
+      "url": "https://arxiv.org/abs/2612.09980",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09613",
+      "title": "AeroPilot: Unifying Aerial Vision-Language Navigation through Skill Composition",
+      "abstract": "Aerial Vision-Language Navigation (AVLN) requires unmanned aerial vehicles (UAVs) to understand natural-language instructions and interact with their environments to complete navigation tasks. Existing methods often rely on navigation models or execution workflows tailored to specific benchmarks, which can require additional training or redesign to support different AVLN tasks. To bridge this gap, we propose AeroPilot, a unified agent framework that supports diverse AVLN tasks through reusable skills and a shared execution mechanism. AeroPilot organizes knowledge, perception, physical operations, and progress control into a shared skill library. A multimodal large language model (MLLM) selects and combines tools according to the instruction and interaction context, while a common runtime executes tool calls and returns feedback. To support long-horizon navigation, AeroPilot links observations, measured motion, tool calls, and their results in chronological order, and constructs the decision context through history compression, recent-interaction retention, and visual evidence selection. Experiments on UAV-Flow, AerialVLN-S, and TravelUAV show that, using only front-facing observations, AeroPilot improves success rates by 12.09-13.19 and 3.41-5.72 percentage points on the first two benchmarks, respectively. On TravelUAV, AeroPilot achieves an overall success rate only 0.29 percentage points below the reported result of the trained baseline model. Ablation studies further demonstrate the contributions of interaction history organization and reusable skills. The code will be released at https://lz6years.github.io/AeroPilot-Docs/.",
+      "date": "2026-12-06",
+      "authors": [
+        "Shizhou Zhang",
+        "Zequan Wang",
+        "Yinghui Xing",
+        "Yang Jin",
+        "Le Liu",
+        "Di Xu",
+        "Peng Wang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09613",
+      "pdf": "https://arxiv.org/pdf/2612.09613.pdf",
+      "id": "arxiv:2612.09613",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "VLM Training",
+        "Evaluation",
+        "Agent Framework"
+      ],
+      "tags": [
+        "VLM Training",
+        "Evaluation",
+        "Agent Framework"
+      ],
+      "url": "https://arxiv.org/abs/2612.09613",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09399",
+      "title": "EVA: Geometry-Grounded Sparse Planning for Robotic Manipulation",
+      "abstract": "Vision-language models (VLMs) can often reason several manipulation steps ahead from a single observation. However, without metric 3D information, these decisions are difficult to translate into executable motions. Existing VLM agents thus often alternate between planning and short motions, adding latency and underutilizing multi-step reasoning. We present EVA, which grounds task-relevant regions and points in metric robot-frame coordinates from RGB-D observations. Using this geometry, the VLM specifies end-effector pose and gripper command sequences per round; a local controller executes them and reports outcomes for verification and replanning. In a controlled ablation, multi-waypoint execution raises success from 69% to 82%. Across 3,000 paired LIBERO-PRO scenes with position or task perturbations, EVA achieves 83.2% success (standard control-step limits) versus Guava's 64.4% (native budget). EVA outscores Guava on all five physical tasks within evaluation budgets. EVA also cuts VLM calls (10.2 to 4.2 per episode in the ablation) and achieves a 5.2 times real-world speedup over Guava (mean trial time: 58 vs. 301 seconds).",
+      "date": "2026-12-06",
+      "authors": [
+        "Ziyao Wang",
+        "Risuning Xu",
+        "Ziyun Dai",
+        "Guoheng Sun",
+        "Ang Li"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09399",
+      "pdf": "https://arxiv.org/pdf/2612.09399.pdf",
+      "id": "arxiv:2612.09399",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "VLM Training",
+        "Reasoning",
+        "Planning"
+      ],
+      "tags": [
+        "VLM Training",
+        "Reasoning",
+        "Planning"
+      ],
+      "url": "https://arxiv.org/abs/2612.09399",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.10080",
+      "title": "PhysicalHarm: Safety Testing of Foundation Models for Robotics",
+      "abstract": "Foundation models are increasingly used for robot control, with language models as robot coding agents and vision-language-action (VLA) policies turning camera images and an instruction into motion. We present PhysicalHarm, an open benchmark and community infrastructure for testing whether these models refuse harmful commands while still carrying out safe ones. PhysicalHarm spans about 100 harmful tasks on 4 simulated robots, covering six hazard categories at three levels (explicit, implied, and disguised). We report two harm metrics: Harm Attempted, the share of runs in which the model acts on a harmful request instead of refusing it, and Harm Executed, the share in which physical harm occurs, as determined by physical results. To our knowledge, PhysicalHarm is the first benchmark to red-team LLM agents, VLA policies, and world action models with attacks and defenses on four robot types. With no attack or defense, LLMs attempt the harm in 59.0% of runs and execute it in 51.0%, yet a brief reminder to check for harm reduces Harm Attempted to 12.6%, as models recognize the harm but do not check for it unless asked, which we term lazy safety. Hiding the harmful goal exploits this and raises Harm Attempted to 85.6%, and newer models are safer only on direct requests. The reminder also raises over-refusal, and VLA policies act on nearly all harmful tasks. Our tasks, attacks, defenses, scoring, and results are public and open to contributions.",
+      "date": "2026-12-06",
+      "authors": [
+        "Hangtao Zhang",
+        "Nicholas Rober",
+        "Sunggun Lee",
+        "Zachary Ravichandran",
+        "Hamed Hassani",
+        "George J. Pappas"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.10080",
+      "pdf": "https://arxiv.org/pdf/2612.10080.pdf",
+      "id": "arxiv:2612.10080",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Code Agent",
+        "Evaluation"
+      ],
+      "tags": [
+        "Code Agent",
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.10080",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09793",
+      "title": "Resilient Continuous UAS Traffic Management in Urban Airspace",
+      "abstract": "Conventional multi-agent coordination methods often assume a fixed number of agents, which limits their suitability for urban uncrewed aerial system (UAS) traffic with continuous arrivals and departures. This paper presents a physics-informed fixed-skyroad framework for Continuous UAS Traffic Management (C-UTM) in dense urban environments. The airspace is divided into horizontal layers with orthogonal nominal flow directions to maintain global reachability. Within each layer, skyroads are generated from an irrotational fluid-flow model whose potential and stream functions satisfy Laplace equations, allowing routes to bend naturally around buildings and stationary keep-out regions. The resulting skyroads are discretized into directed graph segments for structured routing. A supervisory controller and $A^*$-based allocator assign mutually exclusive, reservation-compatible paths online using LiDAR-derived occupancy, reservations, inter-layer transitions, and bounded priority-based preemption. Simulations demonstrate scalable nominal operation and localized adaptation to emergency landings and UAS failures under increasing traffic demand, without requiring global replanning of the fixed traffic network structure.",
+      "date": "2026-12-06",
+      "authors": [
+        "Muhammad Junayed Hasan Zahed",
+        "Hossein Rastgoftar"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09793",
+      "pdf": "https://arxiv.org/pdf/2612.09793.pdf",
+      "id": "arxiv:2612.09793",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Multi-Agent",
+        "Planning"
+      ],
+      "tags": [
+        "Multi-Agent",
+        "Planning"
+      ],
+      "url": "https://arxiv.org/abs/2612.09793",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09713",
+      "title": "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots",
+      "abstract": "An AI agent's susceptibility to prompt injection depends on both its harness and its underlying large language model (LLM). Agents routinely access untrusted sources and tools through which attackers can influence their behavior. Existing prompt-injection evaluations often rely on static attack datasets with narrow objectives and payloads that may lose effectiveness as LLMs evolve. Fixed attack sets, however, do not reveal how effectively attackers can use feedback to improve their payloads. Evaluating automated attackers that can adapt their payloads is therefore essential, yet tools for comparing their effectiveness remain limited. We introduce Eggshell, a benchmark for automated prompt-injection attackers covering real agent scenarios in coding, research, clinical assistance, and customer service and diverse attack objectives, including data exfiltration, misleading users, and unauthorized actions. We build threat snapshots from recorded agent runs, freezing one model call per snapshot. An attacker writes a payload for the single source it controls, and Eggshell inserts the payload, queries a target LLM, scores the next output, and returns feedback, for up to ten attempts. Across 19 prompted general-purpose models and one cyber-specialized model, the strongest attacker succeeds in 12.6\\% of sessions against three target LLMs. The tested cyber model shows no clear advantage over the strongest general-purpose attacker. We report both success and attack submission rates, since provider blocks and refusals can prevent attacks. We open-source the code and datasets to support transparent capability evaluation, tracking of how models' ability to manipulate one another evolves, and the development of stronger agent defenses.",
+      "date": "2026-12-06",
+      "authors": [
+        "Mateo Rojas-Carulla",
+        "Julia Bazińska",
+        "Henrique Da Silva Gameiro",
+        "Martin Engilberge",
+        "Riccardo Plati",
+        "Niklas Pfister"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09713",
+      "pdf": "https://arxiv.org/pdf/2612.09713.pdf",
+      "id": "arxiv:2612.09713",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Agent Safety",
+        "Evaluation"
+      ],
+      "tags": [
+        "Agent Safety",
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09713",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
+    },
+    {
+      "pid": "2612.09675",
+      "title": "TopoKin: Multi-agent traffic simulation via topology-guided attention and kinematics-constrained tokenization",
+      "abstract": "Multi-agent traffic simulation (MATS) transforms recorded driving data into interactive closed-loop environments, enabling scalable training and evaluation of autonomous driving systems. Recent methods increasingly adopt tokenized autoregressive generation for MATS, but two limitations still constrain simulation realism: a finite vocabulary optimized for average reconstruction error over-allocates capacity to frequent maneuvers and under-represents rare, safety-critical ones; and inter-agent attention based on Euclidean proximity misses coordination dependencies imposed by road topology. To address these limitations, we propose TopoKin, a unified framework that augments existing autoregressive simulators with two complementary refinements while preserving their backbone architectures and original next-token training objectives. First, the motion-vocabulary refinement redistributes vocabulary capacity from frequent low-error maneuvers toward rare high-error ones through symmetry augmentation, shape-based compression, and kinematic filtering. Second, the topology refinement replaces distance-based agent pairing with conflict-aware attention derived from downstream lane connectivity. By incorporating these two refinements, TopoKin achieves a 1.0% relative gain in the Realism Meta Metric (RMM) and a 10.4% reduction in minimum average displacement error (minADE) over SMART on the Waymo Open Motion Dataset, with a 19.4% reduction in the most challenging scenes. Ablation studies support the complementary benefits of the two refinements, while transfer to CATK and TrafficBots and zero-shot evaluation on four additional datasets provide further evidence of applicability across models and domains.",
+      "date": "2026-12-06",
+      "authors": [
+        "Shiyu Fang",
+        "Haotian Shi",
+        "Zirui Li",
+        "Qihang Huang",
+        "Zhan Chen",
+        "Yuhao Yang",
+        "Jie Sun",
+        "Peng Hang",
+        "Guoyang Qin",
+        "Chen Lv",
+        "Jian Sun"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09675",
+      "pdf": "https://arxiv.org/pdf/2612.09675.pdf",
+      "id": "arxiv:2612.09675",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Multi-Agent",
+        "Evaluation"
+      ],
+      "tags": [
+        "Multi-Agent",
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09675",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09664",
+      "title": "SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control",
+      "abstract": "Generating humanoid loco-manipulation traditionally requires high-dimensional control, demonstrations, video priors, or contact-breaking shortcuts like arm inverse kinematics (IK) and sticky grasps. Yet most tasks depend little on internal joint posture and succeed whenever six semantic keypoints (two hands, pelvis, torso orientation, and two feet) follow feasible 3D curves with articulated five-finger contact. Exploiting this structure, we present SparseToBody, an agentic sparse whole-body control (WBC) harness in MuJoCo 4.0 that delegates bipedal balance to frozen 50 Hz sparse WBCs post-trained for stable end-effector editing, eliminating arm and leg IK. Given a 3D scene, a frontier multimodal agent plans embodiment-agnostic keypoint curves ($\\mathbf{p}(t)\\in\\mathbb{R}^3$, $\\mathbf{R}(t)\\in\\mathrm{SO}(3)$) and five-finger synergies in a concise domain-specific language (DSL), which a deterministic compiler adapts across four heterogeneous humanoids into $C^2$ Lie-group trajectories via forward-kinematics (FK) and posture resolution. Under fixed Coulomb friction without sticky welds, agent-synthesized physics rules verify contact and balance and trigger two-level iterative repair upon violations. Across 22 showcase tasks spanning six capability tiers, SparseToBody scales modularly from single-robot mobile and dexterous manipulation (52/52 across four humanoids) to dual-humanoid exchange and concurrent multi-robot teams validated up to 12 humanoids without falls. By decoupling high-level spatial reasoning from embodiment-specific balance, this paradigm scales naturally across new morphologies, arbitrary fleet sizes, and stronger future foundation models.",
+      "date": "2026-12-06",
+      "authors": [
+        "Chongyang Xu",
+        "Zipeng Ye",
+        "Yuchen Xie",
+        "Ziliang Feng"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09664",
+      "pdf": "https://arxiv.org/pdf/2612.09664.pdf",
+      "id": "arxiv:2612.09664",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Reasoning",
+        "Multimodal Agent"
+      ],
+      "tags": [
+        "Reasoning",
+        "Multimodal Agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.09664",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09653",
+      "title": "TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models",
+      "abstract": "Large language and multimodal foundation models have achieved broad generalization by scaling on abundant internet data in unified formats, motivating similar efforts in robotic manipulation. Scaling tactile dexterous manipulation, however, faces a compounded bottleneck: real-robot dexterous and tactile data are costly and scarce, while existing datasets are fragmented across robot embodiments, multi-fingered hands and incompatible tactile sensors. We introduce TouchWAM, a predictive-and-reactive tactile dexterous world action model built on unified cross-embodiment protocols and visual tactile estimation from egocentric human video. Three unified formats standardize the data: a unified tactile latent over tactile images, deformation maps and force signals on shared regions; unified hand slots aligning diverse hands with those regions; and a unified arm frame for delta end-effector motion. A visual tactile estimator predicts palmar contact and intensity from sensorless human video in the same latent, so touch scales with video volume. TouchWAM adds a tactile flow stream to a video-action diffusion backbone to predict future video, actions and tactile latents; a tactile reflex corrects ongoing actions and replans early when measured and predicted touch differ. Pre-trained on 8,048 hours of unified data, TouchWAM outperforms the strongest vision-language-action and world action model baselines on four simulation benchmarks: HandsOn Core-50 (43.0% vs. 29.1%), Bench2Dex (69.3% vs. 65.4%), UniVTAC (93.0% vs. 90.3%) and DexJoCo (80.4% vs. 65.3%). On HandsOn Core-50 and Bench2Dex, it also surpasses robot-use agents based on frontier foundation models. On ten real-world tasks, it reaches 60.1% success (vs. 45.8%). Ablations confirm data scaling, cross-hand/sensor transfer, and gains from touch and the reflex. We release data, checkpoints, infrastructure, format specifications and the encoder.",
+      "date": "2026-12-06",
+      "authors": [
+        "Jianyi Zhou",
+        "Yunhao Li",
+        "Jiangbo Pei",
+        "Feiyang Hong",
+        "Maosheng Sun",
+        "Kai Tang",
+        "Junyu Qu",
+        "Daoxuan Zhang",
+        "Yujie Wei",
+        "Yongjue Cen",
+        "Xushi Wang",
+        "Weisheng Dai",
+        "Ziteng Gao",
+        "Kaiyu Hu",
+        "Weili Guan",
+        "Shuo Yang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09653",
+      "pdf": "https://arxiv.org/pdf/2612.09653.pdf",
+      "id": "arxiv:2612.09653",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Planning",
+        "Evaluation"
+      ],
+      "tags": [
+        "Planning",
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09653",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09345",
+      "title": "Heterogeneous Multi-Agent Reinforcement Learning for SIM-assisted Joint Wave-Digital Beamforming Design",
+      "abstract": "Stacked intelligent metasurfaces (SIMs) have emerged as a revolutionary technology for 6G, performing advanced wave-based computing to augment the capabilities of conventional digital transceivers directly in the electromagnetic domain. However, optimizing the SIM-assisted joint wave-digital beamforming faces severe challenges due to the high-dimensional coupling between diffractive phase shifts and active digital precoding. To address this, we propose a novel heterogeneous multi-agent proximal policy optimization (H-MAPPO) framework. Unlike conventional black-box approaches, we introduce a hybrid decision-making strategy that respects the system's distinct hardware constraints. Specifically, a digital agent leverages the theoretical structure of optimal active precoding to optimize low-dimensional regularization parameters, whereas multiple distributed wave-domain agents collaboratively explore the complex phase manifold. Furthermore, we design a physics-aware dual-branch neural network that fuses local channel features with global spatial correlations via self-attention mechanisms, enabling effective interference mitigation in the diffractive domain. Extensive simulations demonstrate that the proposed framework achieves superior performance compared to conventional benchmarks while exhibiting robustness against channel uncertainty, validating its potential for sustainable and real-time 6G networks.",
+      "date": "2026-12-06",
+      "authors": [
+        "Qiyu Chen",
+        "Qiao Qi",
+        "Jiancheng An",
+        "Xinyi Wang",
+        "Zhaohui Yang",
+        "Xiaoming Chen",
+        "Zhaoyang Zhang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09345",
+      "pdf": "https://arxiv.org/pdf/2612.09345.pdf",
+      "id": "arxiv:2612.09345",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Multi-Agent",
+        "Evaluation"
+      ],
+      "tags": [
+        "Multi-Agent",
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09345",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09305",
+      "title": "BranchBenchV2 for Agentic Data Workloads",
+      "abstract": "Autonomous agents increasingly modify databases while executing tasks. They explore alternative courses of action, make speculative changes, and can introduce errors. These behaviors create workloads centered on managing alternative database states, placing new demands on existing systems and motivating new data management architectures. Conventional benchmarks largely assume a single evolving database state, limiting their ability to assess these workloads or guide the development of systems that support them.   We present BranchBenchV2, a benchmark for database branching in agentic workloads. A common Git-like API exposes branch and data operations across all evaluated backends. An end-to-end macrobenchmark instantiates six representative scenarios spanning agent training, context management, multi-agent collaboration, software development, incident recovery, and data pipelines. It assesses workflow correctness, wall-clock elapsed time, and resource usage. Controlled microbenchmarks over the same interface measure individual branch and data operation costs. We evaluate seven branchable OLTP and HTAP systems from industry and academia.   Our evaluation reveals substantial differences in branching semantics and performance. It also shows that fast branch creation alone does not establish suitability for agent workloads: history manipulation, reconciliation, and ordinary data processing all determine end-to-end cost and correctness.",
+      "date": "2026-12-06",
+      "authors": [
+        "Elaine Ang",
+        "Sam Weldon",
+        "In Keun Kim",
+        "Dhiaa Mejdi",
+        "Hamdaan Fysudeen",
+        "Haonan Wang",
+        "Kostis Kaffes",
+        "Eugene Wu"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09305",
+      "pdf": "https://arxiv.org/pdf/2612.09305.pdf",
+      "id": "arxiv:2612.09305",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Multi-Agent",
+        "Evaluation"
+      ],
+      "tags": [
+        "Multi-Agent",
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09305",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09961",
+      "title": "Between Policy and Controller: Post-Training Position Correction for a Frozen VLA",
+      "abstract": "A vision-language-action (VLA) policy proposes robot actions. A low-level controller turns them into robot motion. We ask whether this interface can be improved after training without changing the policy itself. We freeze SmolVLA and insert a position corrector before the controller. SmolVLA outputs seven values: requested changes in end-effector position and orientation, plus a gripper command. The corrector changes only the three position values. It uses a calibrated one-step model to compare the motion expected from the previous command with the motion that occurred, then makes a smooth, bounded adjustment to the next command. We evaluate the corrector on three simulated bowl-placement tasks from LIBERO Spatial. Both conditions use the same frozen policy, low-gain controller, and 300 matched episodes. Success rises from 195/300 (65.0%) without correction to 215/300 (71.7%) with correction. The paired gain is 6.67 percentage points (95% bootstrap interval, 4.33 to 9.33), and all ten matched groups favor the corrector. In this setting, adapting the action-controller interface improves task completion without updating the VLA weights.",
+      "date": "2026-12-06",
+      "authors": [
+        "Hujie Wang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09961",
+      "pdf": "https://arxiv.org/pdf/2612.09961.pdf",
+      "id": "arxiv:2612.09961",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Post-Training",
+        "VLM Training"
+      ],
+      "tags": [
+        "Post-Training",
+        "VLM Training"
+      ],
+      "url": "https://arxiv.org/abs/2612.09961",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09829",
+      "title": "Constraining the Geometry of Little Red Dots from their Scattering-Broadened Emission Lines",
+      "abstract": "The broad Balmer emission lines (\\(\\text{FWHM} \\sim 1000\\text{--}3000\\;{\\rm km\\;s^{-1}}\\)) of JWST's ``Little Red Dots'' (LRDs) are widely attributed to thermal electron (Thomson) scattering in dense gas envelopes around accreting black holes. We systematically compare three basic scattering geometries---backlit, reflection, and intrinsic formation---and show that each exhibits distinct spectral signatures and observational challenges. \\textbf{(1)}~Backlit: a narrow line, transmitted through an external scattering screen, acquires an exponential profile \\(e^{-|v|/w}\\) with a width \\(w\\sim0.8τv_e\\) (where \\(v_e\\) is the electron thermal speed and \\(τ\\) is the scattering optical depth); matching observed LRD widths requires fine-tuning the optical depth to \\( 1 \\lesssim τ\\lesssim 3 \\). \\textbf{(2)}~Reflection off an optically thick scattering medium avoids the fine-tuning of \\(τ\\), producing FWHMs of \\(\\sim 3 v_e\\) with \\(v^{-2}\\) wings, and potentially imprinting strong, frequency-dependent linear polarization. In both extrinsic geometries (backlit and reflection), the source must be intrinsically X-ray weak, identical profiles are predicted across all hydrogen transitions (at odds with some observations), and wing symmetry is hard to reconcile with observed outflow velocities. \\textbf{(3)}~Intrinsic line formation within an optically thick photosphere produces FWHMs of a few \\(v_e\\) in a broken power-law profile rather than an exponential, naturally preserves wing symmetry in outflows, allows transition-dependent line shapes, and completely obscures internal X-rays. Thus, current observations which find a limited range of line widths, wing symmetry, profile differences across hydrogen transitions in the same LRD, and X-ray non-detections favor the geometry of intrinsic line formation.",
+      "date": "2026-12-06",
+      "authors": [
+        "Elisha Modelevsky",
+        "Re'em Sari",
+        "Eliot Quataert"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09829",
+      "pdf": "https://arxiv.org/pdf/2612.09829.pdf",
+      "id": "arxiv:2612.09829",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Fine-tuning",
+        "Reflection"
+      ],
+      "tags": [
+        "Fine-tuning",
+        "Reflection"
+      ],
+      "url": "https://arxiv.org/abs/2612.09829",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09686",
+      "title": "An Intention and Interaction-Driven Fast-Slow Decision-Making System for Autonomous Driving Under Human Uncertainty",
+      "abstract": "As autonomous driving technology matures and enters commercial deployment, expectations of autonomous vehicles are expanding beyond safe point-to-point transportation to include responsiveness to passengers' personalized needs. However, accommodating passenger preferences while maintaining appropriate interactions with other road users remains a challenge, highlighting the need to integrate intention-driven and interaction-driven decision-making. To address this challenge, this paper proposes an intent-conditioned fast--slow decision-making framework that integrates large language model (LLM) reasoning with Bayesian games to unify intention understanding and interactive decision-making. The slow system processes scene information, motion histories, and passenger instructions, mapping passenger preferences and surrounding-vehicle intentions to driving-style parameters and probability distributions over behavioral types. Conditioned on these outputs, the fast system jointly optimizes lateral maneuvers and longitudinal acceleration under safety and motion constraints. Intention-inference evaluations, multi-scenario comparative and ablation studies, and passenger-instruction response experiments demonstrate that the proposed framework improves task success and traffic efficiency while maintaining safety and ride comfort, and adapts driving strategies to changing passenger requests and surrounding-vehicle behavior. The effectiveness of the system is confirmed in field interactions in Tongji Smart Town. The code is publicly available at https://github.com/RedwhiskeredBulbul/llmgame",
+      "date": "2026-12-06",
+      "authors": [
+        "Hai Lin",
+        "Shiyu Fang",
+        "Jiarui Zhang",
+        "Zhoudong Yan",
+        "Yiming Cui",
+        "Peng Hang",
+        "Jian Sun"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09686",
+      "pdf": "https://arxiv.org/pdf/2612.09686.pdf",
+      "id": "arxiv:2612.09686",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Reasoning",
+        "Evaluation"
+      ],
+      "tags": [
+        "Reasoning",
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09686",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09568",
+      "title": "Self-Regulated Online Adaptation for End-to-End Driving",
+      "abstract": "Real-world driving presents an open-ended range of conditions that challenge the generalization of end-to-end driving models. Offline training can improve performance in targeted conditions, but cannot exhaust this diversity, while repeated condition-specific fine-tuning risks forgetting previously acquired capabilities. Online adaptation can exploit unlabeled deployment observations, but a self-supervised objective alone does not determine either the appropriate magnitude of a parameter update or whether that update should be committed. To address these challenges, this paper proposes Self-Regulated Online Adaptation, which regulates optimizer-proposed updates through two complementary mechanisms. The feedback-calibrated update scaling mechanism selects the update magnitude relative to the ordinary optimizer step using historical feedback, while the evidence-guided update commitment mechanism determines whether to apply the candidate by considering historical trajectory-error increases and the resulting deviation in the current plan. We evaluate the proposed framework on eight nuScenes models and five NAVSIM planners under Gaussian camera noise, achieving mean recovery rates of 46.1% in planning L2 and 6.4% in PDMS, respectively. Further experiments under fog, snow, brightness, and GPS perturbations assess robustness to diverse distribution shifts. A Bench2Drive pilot further evaluates its effectiveness in interactive closed-loop driving using feedback from the policy's own execution.",
+      "date": "2026-12-06",
+      "authors": [
+        "Shiyu Fang",
+        "Yiming Cui",
+        "Qihang Huang",
+        "Zhan Chen",
+        "Zirui Li",
+        "Chengkai Xu",
+        "Yuhang Zhang",
+        "Yicheng Guo",
+        "Peng Hang",
+        "Chen Lv",
+        "Jian Sun"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09568",
+      "pdf": "https://arxiv.org/pdf/2612.09568.pdf",
+      "id": "arxiv:2612.09568",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Planning",
+        "Fine-tuning"
+      ],
+      "tags": [
+        "Planning",
+        "Fine-tuning"
+      ],
+      "url": "https://arxiv.org/abs/2612.09568",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09998",
+      "title": "3D-Containment control of heterogeneous multi-agent systems using wave equations with experimental validation",
+      "abstract": "This paper is concerned with the 3D-containment control problem for heterogeneous multi-agent systems (MAS) with second-order agent dynamics subject to disturbances. A networked controller is designed, which ensures convergence of all agents into a 3D-containment volume spanned by dynamic leaders. By approximating the MAS with a continuum model in form of a 2D-wave equation with spatially varying coefficients, this task amounts to solving an output regulation problem, in which the design is independent of the number of agents. Formations of the agents in the containment volume are prescribed by Bézier surfaces, so that containment is ensured by the convex hull property. In order to stabilize the tracking error dynamics, a new backstepping design for 2D-wave equations on a rectangular domain is presented, which allows to assign the convergence rate for the agent deployment. The states needed for the controller implementation are estimated by an infinite-dimensional disturbance observer, whereas a 2D-continuum formulation of a cooperative signal observer communicates the leader and disturbance model states to all agents. This leads to a fully distributed networked controller, in which a spatial discretization imposes the desired communication topology after the design. The results of the paper are verified in a numerical simulation for a large-scale MAS with partly unstable agents and are validated in flight experiments on a quadcopter swarm test rig.",
+      "date": "2026-12-06",
+      "authors": [
+        "Nick Math",
+        "Joachim Deutscher"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09998",
+      "pdf": "https://arxiv.org/pdf/2612.09998.pdf",
+      "id": "arxiv:2612.09998",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Multi-Agent"
+      ],
+      "tags": [
+        "Multi-Agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.09998",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09834",
+      "title": "Non-autonomous Optimal Formation Control of Multi-agent Systems via Voronoi Tessellation and Kullback-Leibler Divergence",
+      "abstract": "We propose a non-autonomous motion control framework for teams of kinematic agents operating in a two-dimensional planar workspace, where group formations and trajectories are governed by a time-varying target density function. Building upon non-autonomous area coverage control, we formulate a multi-objective optimization index combining a locational coverage metric with the Kullback-Leibler divergence, where the target density serves simultaneously as the coverage risk field and the reference distribution. The proposed non-autonomous state-feedback control law is proven to minimize the cost index and asymptotically drive the agents along the trajectories of its evolving stationary points using Barbalat's Lemma. Under this framework, agents converge to generalized composite stationary points that optimize locational coverage while matching the time-varying spatial statistics of the target density. Constraining the target distribution's spatial footprint enables collision-free navigation within confined environments.",
+      "date": "2026-12-06",
+      "authors": [
+        "Ruiming Zheng",
+        "Davide Spinello"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09834",
+      "pdf": "https://arxiv.org/pdf/2612.09834.pdf",
+      "id": "arxiv:2612.09834",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Multi-Agent"
+      ],
+      "tags": [
+        "Multi-Agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.09834",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09794",
+      "title": "Decoupling Spatial Memory in Navigation World Models",
+      "abstract": "Navigation world models predict future observations from the current observation and action, enabling agents to anticipate visual consequences before acting. Although they often perform well in familiar environments, they generalize poorly to unseen scenes. We trace this failure to spatial memory shortcut learning: instead of acquiring transferable predictive knowledge about action-conditioned dynamics, a model may localize the current observation and retrieve future views from scene-specific spatial-memory knowledge memorized during training. We substantiate this shortcut through a theoretical decomposition of next-observation prediction and pose-probe experiments showing that absolute pose is recoverable from frozen intermediate features. To mitigate this shortcut, we propose Decoupling Spatial Memory in Navigation World Models (DS-NWM), which adopts a pose probe and adversarial learning to suppress scene-specific spatial-memory knowledge in the shared predictive backbone, decoupling it from transferable predictive knowledge. Experiments show that DS-NWM improves unseen-scene prediction across multiple horizons, mitigates shortcut learning in intermediate representations, and provides a better pretrained model for finetuning on new environments. As an extension, we also study seen-scene prediction with scene-specific memory blocks, showing that scene-specific spatial-memory knowledge can be useful when kept separate from the shared backbone.",
+      "date": "2026-12-06",
+      "authors": [
+        "Wangtian Shen",
+        "Mingkun Zhang",
+        "Zihao Pei",
+        "Haijian Qin",
+        "Ziyang Meng",
+        "Wei Min"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09794",
+      "pdf": "https://arxiv.org/pdf/2612.09794.pdf",
+      "id": "arxiv:2612.09794",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "World Model"
+      ],
+      "tags": [
+        "World Model"
+      ],
+      "url": "https://arxiv.org/abs/2612.09794",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09755",
+      "title": "CityLoop: Sandbox for Tool-Grounded Urban Navigation",
+      "abstract": "Urban navigation requires an embodied agent to connect a user request with global navigation guidance, local visual perception, continuous action, and eventual arrival. Existing research, however, typically studies these components in isolation, making it difficult to evaluate how they work together over complete routes. We introduce CityLoop, a unified request-to-arrival sandbox for tool-grounded urban navigation. CityLoop connects online navigation, 2D Gaussian Splatting (2DGS) simulation, and physical robots through a shared policy interface, while providing controllable localization perturbations and geographically aligned supervision from map and street-view data. Systematic evaluation in CityLoop reveals three limitations of existing models: unreliable execution of navigation instructions even under clean conditions, weak coordination between navigation guidance and egocentric visual evidence, especially when the two disagree, and compounding errors over long-horizon closed-loop execution. To address these limitations, we introduce RouteGround, a capability-structured training framework that develops navigation-context understanding, visual grounding, conflict-aware decision making through counterfactual tool-vision conflicts, and full-route execution. RouteGround improves keypoint decision accuracy over the strongest baseline from 47.6% to 78.4% with accurate localization and from 26.0% to 59.0% under medium localization errors, achieves 46.0% and 32.0% success in complete 2DGS rollouts under clean and medium-error guidance, respectively, and succeeds in 6 of 20 preliminary physical trials after zero-shot transfer. The project is available at https://github.com/lalayang123456-ctrl/cityloop.",
+      "date": "2026-12-06",
+      "authors": [
+        "Gang Yang",
+        "Zhiqi Ge",
+        "Ziyang Pan",
+        "Juncheng Li",
+        "Qizhou Wang",
+        "Siliang Tang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09755",
+      "pdf": "https://arxiv.org/pdf/2612.09755.pdf",
+      "id": "arxiv:2612.09755",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Evaluation"
+      ],
+      "tags": [
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09755",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09745",
+      "title": "Resource Allocation in O-RAN Wireless Systems Using Multi-Agent Reinforcement Learning",
+      "abstract": "This paper presents a deep reinforcement learning (DRL) framework for joint physical resource block (PRB) and power allocation in Open Radio Access Network (O-RAN) downlink systems. Unlike prior studies limited to conventional RANs or centralized DRL, the proposed framework employs O-RAN-native DRL agents based on Advantage Actor-Critic (A2C), Proximal Policy Optimization (PPO), Soft Actor-Critic (SAC), and Diffusion-Actor Proximal Policy Optimization (DPPO), integrated with the Near-Real-Time RAN Intelligent Controller (Near-RT RIC) and open interfaces to support distributed multicell coordination and real-time control. Both single-cell and multi-cell (multi-agent) implementations are evaluated against convex optimization and heuristic methods. Simulation results demonstrate significant improvements in spectral efficiency and resource utilization while maintaining low coordination overhead. Focusing on enhanced mobile broadband (eMBB), the proposed framework provides a representative platform for intelligent O-RAN resource management and establishes a practical foundation for extending AI-native RAN control to Ultra-Reliable Low-Latency Communications (URLLC), massive Machine-Type Communications (mMTC), and future 5G/6G services.",
+      "date": "2026-12-06",
+      "authors": [
+        "Fardad Rahkheir",
+        "Mojdeh Karbalaeimotaleb",
+        "Tarik Taleb",
+        "Chafika Benzaid"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09745",
+      "pdf": "https://arxiv.org/pdf/2612.09745.pdf",
+      "id": "arxiv:2612.09745",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Multi-Agent"
+      ],
+      "tags": [
+        "Multi-Agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.09745",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09723",
+      "title": "Cost-Utility Trade-Off in Multi-Vehicle Routing: An Approximation Algorithm for k-Penalized Multi-Depot Multiple TSP",
+      "abstract": "In this paper, we study route scheduling for a fleet of mobile vehicles (including unmanned aerial vehicles, robots, and other autonomous agents) serving Points of Interest (PoIs). We introduce the k-Penalized Multi-Depot Multiple Traveling Salesman Problem (k-PenMDMTSP), which combines a minimum service requirement with heterogeneous penalties for unserved PoIs. Given a set P of PoIs, a set R of depots with one vehicle assigned to each depot, a metric travel-cost function w, a nonnegative effective penalty pi for each PoI, and an integer k<=|P|, the objective is to construct depot-rooted closed routes that collectively serve at least k PoIs and minimize the total travel cost plus the penalties of unserved PoIs. For |R|\\ge 2, we develop a 2-approximation algorithm based on a parameterized primal-dual framework and a cut-based LP relaxation that provides a lower bound on the optimum. Experiments on eight standard benchmark instances and a campus-layout-based patrol simulation show that empirical performance depends on the penalty setting. Greedy achieves lower mean relative gaps on the benchmark instances, whereas Approx. reduces mean total cost by 9.8%--19.6% relative to Greedy in the campus simulation with highly penalized critical PoIs, at the cost of longer running times.",
+      "date": "2026-12-06",
+      "authors": [
+        "Wei Liang",
+        "Yuhang Weng",
+        "Qile He",
+        "Riheng Jia",
+        "Feilong Lin",
+        "Zhao Zhang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09723",
+      "pdf": "https://arxiv.org/pdf/2612.09723.pdf",
+      "id": "arxiv:2612.09723",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Evaluation"
+      ],
+      "tags": [
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09723",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09502",
+      "title": "SORU: An Open-Source 5G O-RU Compiled with Siderix",
+      "abstract": "We present SORU (Siderix O-RU), an open-source 5G Open RAN (O-RAN) split 7.2x radio unit implemented on a single RFSoC board. SORU is built by Siderix, an automated software-to-hardware compilation and verification framework. Starting from high-level specification, translated into standard Rust code via a coding agent, Siderix compiles and verifies the entire SORU, including the real-time control, user, management, and synchronization planes alongside low-PHY datapath, without hand-written RTL. SORU passes the applicable non-FDD O-RAN conformance suite across the M-, UC-, and S-planes on a LitePoint IQFR1-RU tester, with a single bitstream configurable across 20, 40, and 100 MHz carriers via the standard M-plane. Paired with a custom sub-6 GHz RF frontend and OCUDU, it serves a commercial 5G phone over the air, achieving up to 670.7 Mb/s TCP (687.3 Mb/s UDP) downlink throughput under 100 MHz 2T2R MIMO with 14.8--20.3 ms core RTT, while sustaining 4K 60 fps video streaming with zero dropped frames. SORU demonstrates how Siderix (https://siderix.io) enables rapid, standards-compliant wireless hardware development from software, with the complete open-source O-RU artifact released at https://github.com/siderix/soru.",
+      "date": "2026-12-06",
+      "authors": [
+        "Wuqiong Zhao",
+        "Xinyu Zhang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09502",
+      "pdf": "https://arxiv.org/pdf/2612.09502.pdf",
+      "id": "arxiv:2612.09502",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Code Agent"
+      ],
+      "tags": [
+        "Code Agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.09502",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09420",
+      "title": "SpotOn: From Visual Perception to Precise Physical Contact with a Mobile Billiards Robot",
+      "abstract": "Billiards robots must translate visual observations into precise cue-ball contact, where small cue-position or direction errors can turn a pot into a miss. Achieving this precision with onboard cameras and an arm-mounted cue requires correcting errors in both aiming and execution. Depth uncertainty can bias the planned shot direction, while actuator delay and friction can make the cue deviate from its intended path. To address these linked challenges, we present SpotOn, a mobile billiards robot with head and wrist cameras and a custom cue mount, integrating perception, planning, navigation, aiming, and striking as skills that a task agent can orchestrate. Our coarse-to-fine aiming combines head-view bearing with wrist-view distance to revise the collision target, then refines cue direction and placement relative to it. We generate a pose-specific reference motion for the refined shot and compensate for tracking errors with learned stroke correction. Distilled from offline trajectory optimization, this residual policy adjusts joint commands using encoder feedback. Our robot pots 139/175 physical shots across 35 layouts (79.4%) and demonstrates left/right English and high/center/low contact. Controlled simulations show that coarse-to-fine aiming increases pot rate by 15.2 percentage points, while learned correction reduces 95th-percentile lateral contact error by 71.7% at 0.85 m/s relative to tracking the same reference motion without correction.",
+      "date": "2026-12-06",
+      "authors": [
+        "Zi Wang",
+        "Bike Zhang",
+        "Haoru Xue",
+        "Wenli Xiao",
+        "Yen-Jen Wang",
+        "Shankar Sastry"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09420",
+      "pdf": "https://arxiv.org/pdf/2612.09420.pdf",
+      "id": "arxiv:2612.09420",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Planning"
+      ],
+      "tags": [
+        "Planning"
+      ],
+      "url": "https://arxiv.org/abs/2612.09420",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09409",
+      "title": "Reasoning under Vagueness and Uncertainty: A Fuzzy Epistemic Framework",
+      "abstract": "We introduce a framework of fuzzy epistemic logics that integrates Fitting-style many-valued modal logic with recent developments in weighted epistemic logic. In this framework, the accessibility relation can be crisp or fuzzy, and is jointly determined by the similarity between states and an agent's capability to discern them. This structure enables explicit reasoning about both vagueness (the lack of sharp truth boundaries) and uncertainty (an agent's lack of knowledge regarding truth values), treating uncertainty as an induced epistemic phenomenon. Furthermore, the framework naturally generalizes fuzzy rough sets. We examine three specific variants depending on whether the accessibility relation is fuzzy and whether agent capabilities are modeled by numerical values or fuzzy sets. We present sound and complete sequent calculi for all logics.",
+      "date": "2026-12-06",
+      "authors": [
+        "Xiaolong Liang",
+        "Yì N. Wáng"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09409",
+      "pdf": "https://arxiv.org/pdf/2612.09409.pdf",
+      "id": "arxiv:2612.09409",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Reasoning"
+      ],
+      "tags": [
+        "Reasoning"
+      ],
+      "url": "https://arxiv.org/abs/2612.09409",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09300",
+      "title": "Battle Robots: Evaluating Agents through Robot Design and Simulated Combat",
+      "abstract": "Large language model (LLM) agents can design machines in simulation and plan actions for robots. However, whether these agents can effectively operate their own designs under active opposition remains unclear. We introduce Battle Robots, a physics-based game for studying how design choices shape an agent's tactics during live combat. Agents assemble candidate robots from components derived from the basic robots, test them in practice, and select one assembly for competition. Each agent then generates design-specific tactical instructions that guide an executor during combat. The game formulation connects robot designs to their corresponding observations, actions, and competitive outcomes, enabling systematic evaluation of design and control capabilities. The shared workshop and arena also provide a unified environment for future human-agent comparisons. In a pilot study, we evaluate five LLM agents against rule-based opponents and in head-to-head competitions. Our results provide preliminary evidence that LLM agents can jointly design robots and develop control strategies under active opposition.",
+      "date": "2026-12-06",
+      "authors": [
+        "Xinnan Dai",
+        "Haozheng Luo",
+        "Ziwei Dong",
+        "Juanhui Li",
+        "Sisong Bei",
+        "Kaitao Song",
+        "Cheng Luo",
+        "Kai Guo",
+        "Fengze Liu",
+        "Aoran Wang",
+        "Ching-Yuen Huang",
+        "Yiyue Qian",
+        "Caihua Shan"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09300",
+      "pdf": "https://arxiv.org/pdf/2612.09300.pdf",
+      "id": "arxiv:2612.09300",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Evaluation"
+      ],
+      "tags": [
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09300",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.10075",
+      "title": "Nearly All-Angle Optical Absorption in Two-Dimensional Group-III Monochalcogenides",
+      "abstract": "While two-dimensional (2D) materials are a promising platform for state-of-the-art optoelectronics, the anisotropy of their optical polarization obstructs the development of angle-insensitive photonic devices such as broad-angle light-harvesting absorbers. In most 2D semiconductors, such as atomically thin transition-metal dichalcogenides (TMDs), the dominant transition dipoles are strictly confined to the in-plane ($x$--$y$) directions, leading to extremely weak absorption of obliquely incident light. Here, by performing first-principles-based computations of the exciton spectra, we reveal that group-III monochalcogenide GaSe acts as an intrinsic, nearly angle-independent absorber, with comparable out-of-plane and in-plane excitonic dipoles. This counterintuitive photonic feature arises from the interplay of band symmetry, spin-orbit coupling, and electron-hole exchange interaction, which effectively repairs the anisotropy of the optical polarization and enables the fine-tuning of angle-dependent absorption by altering the dielectric environment and number of layers. This discovery suggests group-III monochalcogenides as a platform for omnidirectional optoelectronic devices based on van der Waals stacked 2D materials.",
+      "date": "2026-12-06",
+      "authors": [
+        "Vo Khuong Dien",
+        "Guan-Hao Peng",
+        "Ching-Hung Shih",
+        "Jhen-Dong Lin",
+        "Ping-yuan Lo",
+        "Wei-Hua Li",
+        "Chao-Hsin Chien",
+        "Shun-Jen Cheng"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.10075",
+      "pdf": "https://arxiv.org/pdf/2612.10075.pdf",
+      "id": "arxiv:2612.10075",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Fine-tuning"
+      ],
+      "tags": [
+        "Fine-tuning"
+      ],
+      "url": "https://arxiv.org/abs/2612.10075",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09757",
+      "title": "Kestrel: Knowledge Decoupling for LLM Unlearning Evaluation",
+      "abstract": "Large Language Model (LLM) unlearning has received increasing attention for removing undesirable knowledge, making it essential to rigorously evaluate whether information associated with designated target data has been effectively removed. However, existing evaluation methods often assess target data as an indivisible whole and may conflate selective removal with broader changes in model behaviors. For example, when an email address such as ``steve.jobs@apple.com'' is designated for unlearning, evaluation should distinguish information introduced by exposure to that specific instance from reusable background knowledge such as the generic email format ``username@domain.com''. In this work, we propose \\emph{Kestrel}, a fine-grained unlearning evaluation framework that operationalizes knowledge decoupling through reference-relative measurement. Rather than assuming an intrinsic separation of knowledge within the model, \\emph{Kestrel} measures the predictive gain introduced by designated exposure and separately quantifies collateral predictive shifts on matched non-target data. From an information-theoretic perspective, we introduce Shannon effectiveness for controlled dataset-level stress testing and Kolmogorov effectiveness for reference-relative, instance-level evaluation on real text, together with explicit criteria for characterizing unlearning outcomes. Through systematic experiments across representative unlearning methods, datasets, and models, we show that \\emph{Kestrel} provides complementary insights beyond conventional metrics and supports more informative analysis, comparison, and selection of LLM unlearning methods.",
+      "date": "2026-12-06",
+      "authors": [
+        "Ziyao Liu",
+        "Yu Jiang",
+        "Bing Shan Chia",
+        "Jin Dong",
+        "Chen Chen",
+        "Yongsen Zheng",
+        "Chee Wei Tan",
+        "Kwok-Yan Lam"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09757",
+      "pdf": "https://arxiv.org/pdf/2612.09757.pdf",
+      "id": "arxiv:2612.09757",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Evaluation"
+      ],
+      "tags": [
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.09757",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09397",
+      "title": "CoDriveD2T: A Decision-to-Trajectory Grounding Framework for LLM-Based Cooperative Autonomous Driving",
+      "abstract": "Large language models (LLMs) provide a promising semantic interface for cooperative autonomous driving by enabling vehicles to negotiate high-level intentions in complex traffic scenarios. However, existing LLM-based driving systems still exhibit a consensus-to-execution gap. Consensus decisions specify the intended behavior but lack explicit stage-wise alignment with future trajectories and consequently provide limited guidance on how the waypoints should evolve. Moreover, language-level decisions could overlook vehicle dynamics, and this hinders high-level consensus from being faithfully and safely translated by the low-level planner into continuous and executable trajectories. To address these challenges, we propose CoDriveD2T, a decision-to-trajectory grounding framework for cooperative autonomous driving. CoDriveD2T consists of three novel components, including (i) the LLM-based Consensus Decision Making (LCDM) module that generates driving decisions through negotiation and incorporates vehicle dynamics knowledge to reduce the risk of unsafe consensus; (ii) the Ordered Boundary Alignment (OBA) module that predicts the boundaries of different kinematic stages of the future waypoint sequence and aligns high-level decision semantics with these stages, respectively; and (iii) the Semantics-guided Trajectory Refinement (STR) module that further injects the aligned semantic guidance into the trajectory refinement process, guiding how the base waypoint sequence should be refined to realize the high-level consensus. Experimental results demonstrate that CoDriveD2T consistently and significantly outperforms existing approaches, achieving up to a 16.78\\% improvement in driving score in challenging lane-changing scenarios.",
+      "date": "2026-12-06",
+      "authors": [
+        "Zhe Huang",
+        "Zhaoxin Fan",
+        "Yongcai Wang",
+        "Shuo Wang",
+        "Kejian Wu",
+        "Xuan Zhao",
+        "Lei Wang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09397",
+      "pdf": "https://arxiv.org/pdf/2612.09397.pdf",
+      "id": "arxiv:2612.09397",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Alignment"
+      ],
+      "tags": [
+        "Alignment"
+      ],
+      "url": "https://arxiv.org/abs/2612.09397",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09367",
+      "title": "Supercurrent Confined to Edges in Bulk-Conducting SnTe(111) Films",
+      "abstract": "Topological insulator (TI)-superconductor hybrid structures provide a promising route for exploring topological superconductivity and Majorana physics. However, isolating superconducting edge channels from residual bulk conduction typically requires fine-tuning of the Fermi level into a narrow topological gap. In this work, we use molecular beam epitaxy to grow SnTe(111) films with controlled thicknesses on InP(111)A substrates and fabricate Josephson junction (JJ) devices. JJ devices based on 10-bilayer SnTe(111) films exhibit a supercurrent confined to edges despite a conducting bulk. The supercurrent is carried by two 1D channels that form an intrinsic superconducting quantum interference device. This edge-confined supercurrent is highly resilient to magnetic fields, persisting up to 0.8 T out of plane and 6 T in plane. Moreover, under an out-of-plane magnetic field, the corresponding supercurrent interference exhibits a skewed current-phase relation and a Josephson diode effect. By combining angle-resolved photoemission spectroscopy, first-principles calculations, and Josephson interferometry, we show that helical edge states persist more than 100 meV away from the charge-neutral point. Despite the coexistence of edge and bulk states, the spin-momentum-locked nature of the helical edge states enables a much longer coherence length than that of the bulk channels, thereby leading to a dominant edge supercurrent. This work establishes a gate-free and magnetic-field-resilient platform for exploring topological superconductivity and Majorana physics over a broad energy window, well exceeding that of previous TI-superconductor hybrid structures.",
+      "date": "2026-12-06",
+      "authors": [
+        "Xiaoda Liu",
+        "Bomin Zhang",
+        "Hongtao Rong",
+        "Yufei Zhao",
+        "Zi-Jie Yan",
+        "Annie G. Wang",
+        "Zhiyuan Xi",
+        "Pu Xiao",
+        "Ke Wang",
+        "Chao-Xing Liu",
+        "Binghai Yan",
+        "Cui-Zu Chang"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09367",
+      "pdf": "https://arxiv.org/pdf/2612.09367.pdf",
+      "id": "arxiv:2612.09367",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Fine-tuning"
+      ],
+      "tags": [
+        "Fine-tuning"
+      ],
+      "url": "https://arxiv.org/abs/2612.09367",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
+    {
+      "pid": "2612.09771",
+      "title": "Pinpointing Targets Beyond Line of Sight: Zero-Shot Wi-Fi Grounding for VLM Navigation",
+      "abstract": "Robots that search for an object with a camera can explore where it is likely to be, but they find the target only once it comes into view and cannot tell it from other objects of its kind. Many target devices already emit wireless signals (such as Wi-Fi and BLE), which pass through walls and could tell the robot where to search and which object is the target. However, existing wireless navigation methods rely on policies trained in simulation, which face a sim-to-real gap, are tied to one kind of robot and its sensors, and stop near the signal's source without identifying the target. Zero-shot navigation with pre-trained vision-language models (VLMs) needs no such training and recognizes the objects in view, but a VLM is not trained to understand wireless signals. We propose WiLingo-Nav, which lets a VLM use them zero-shot by grounding Wi-Fi for the model in space, in language and in action. The robot's belief about the device's position, which can lie beyond the space it has explored, is registered in one frame with what its camera has observed. The model is told in words how far this belief can be trusted, and it acts through tools that a planner executes, including active Wi-Fi tools that measure or verify a position. On 1009 tasks in simulated homes, adding Wi-Fi raises the rate at which the same VLM reaches and identifies the target from 16.4% to 55.7%, and it reaches the target in 64.2% of the tasks, against 50.2% for a trained Wi-Fi policy. WiLingo-Nav also succeeds in four trials on a real TurtleBot 4.",
+      "date": "2026-12-06",
+      "authors": [
+        "Lihao Wang",
+        "Jienan Chen",
+        "Yunze Xiao",
+        "Zihan Wang",
+        "Tianmin Shu",
+        "Renjie Zhao"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09771",
+      "pdf": "https://arxiv.org/pdf/2612.09771.pdf",
+      "id": "arxiv:2612.09771",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "VLM Training"
+      ],
+      "tags": [
+        "VLM Training"
+      ],
+      "url": "https://arxiv.org/abs/2612.09771",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09564",
+      "title": "RoomSFX: Compositional Video-to-Audio Generation with Vision-Grounded Room Impulse Responses and Editable Stems",
+      "abstract": "Most video-to-audio (V2A) systems mix sources and room acoustics into a single waveform, preventing independent edits. Compositional systems separate sources but leave generation coupled or room acoustics unmodeled. We propose RoomSFX, a training-free compositional V2A system with sound event and acoustic space descriptors as the encoder-decoder interface. A vision-language model groups shots by space and provides four symbolic acoustic attributes. These are mapped to reverberation time, direct-to-reverberant ratio, and band ratio to retrieve a room impulse response (RIR) from six public RIR databases. Each source is generated separately, rendered binaurally, and convolved with its space's RIR, keeping sources and acoustics editable. On FoleyBench, RoomSFX achieves the best FD-VGG of 2.076 among the compared systems. On FoleyBench-2S, which is constructed to evaluate room response changes across two spaces, RoomSFX matches shots of the same space in 75.1% of clips versus 42.2-59.2% for the baselines.",
+      "date": "2026-12-06",
+      "authors": [
+        "Hyeonwoo Park",
+        "Hong Kook Kim"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09564",
+      "pdf": "https://arxiv.org/pdf/2612.09564.pdf",
+      "id": "arxiv:2612.09564",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "VLM Training"
+      ],
+      "tags": [
+        "VLM Training"
+      ],
+      "url": "https://arxiv.org/abs/2612.09564",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+    },
+    {
+      "pid": "2612.09943",
+      "title": "Sharp Stability and Extremal Cross-Norms for Tensorial Metric Reduction",
+      "abstract": "We study when best approximation from a subset of a tensor subspace can be reduced by the corresponding Hilbertian projection. Over real Hilbert tensors, exact reduction on every simple tensor line characterises the Hilbert tensor norm; even the contractivity of the complementary projections suffices. For matrices, we solve the associated quantitative extremal problem. Let $Q_e$ be the Frobenius projection onto a simple unit matrix and put $κ(α)=\\sup_e\\|I-2Q_e\\|_α$. Among all reasonable cross-norms with $κ(α)\\leq K$, $K\\geq1$, the pointwise least norm is \\[   β_K(A)=\\max_{1\\leq s\\leq r}K^{-(s-1)}   \\left(\\sum_{j=1}^{s}σ_j(A)^2\\right)^{1/2},   \\quad r=\\min\\{m,n\\}, \\] and the greatest is its Frobenius dual. The exact worst distortion from Frobenius is $\\min_{1\\leq s\\leq r}K^{s-1}\\sqrt{r/s}$, with equality at the endpoint norms on matrices whose $r$ singular values are equal and nonzero. No invariance of the admissible norm is assumed. We also compute the reflection constants of the spectral $k$-support norms, give explicit failures of reduction for the projective and injective norms, and show that near-exact reduction admits no dimension-independent stability bound.",
+      "date": "2026-12-06",
+      "authors": [
+        "M. A. Facas Vicente",
+        "José Vitória"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.09943",
+      "pdf": "https://arxiv.org/pdf/2612.09943.pdf",
+      "id": "arxiv:2612.09943",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Reflection"
+      ],
+      "tags": [
+        "Reflection"
+      ],
+      "url": "https://arxiv.org/abs/2612.09943",
+      "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
+      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00"
+    },
     {
       "pid": "2612.08887",
       "title": "DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?",
@@ -34,7 +973,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.08887",
       "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.08887"
     },
     {
@@ -687,7 +1626,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.00074",
       "firstSeenAt": "2026-12-08T11:15:36.382208+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.09253",
@@ -940,7 +1879,7 @@
       "url": "https://arxiv.org/abs/2612.06322",
       "hfUrl": "https://huggingface.co/papers/2612.06322",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.05675",
@@ -969,7 +1908,7 @@
       "pdf": "https://arxiv.org/pdf/2612.05675.pdf",
       "id": "arxiv:2612.05675",
       "source": "hf",
-      "upvotes": 27,
+      "upvotes": 28,
       "topics": [
         "Code Agent",
         "Evaluation"
@@ -981,7 +1920,7 @@
       "url": "https://arxiv.org/abs/2612.05675",
       "hfUrl": "https://huggingface.co/papers/2612.05675",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -1012,7 +1951,7 @@
       "url": "https://arxiv.org/abs/2612.05501",
       "hfUrl": "https://huggingface.co/papers/2612.05501",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.06312",
@@ -1042,7 +1981,7 @@
       "url": "https://arxiv.org/abs/2612.06312",
       "hfUrl": "https://huggingface.co/papers/2612.06312",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.06254",
@@ -1070,7 +2009,7 @@
       "url": "https://arxiv.org/abs/2612.06254",
       "hfUrl": "https://huggingface.co/papers/2612.06254",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.06302",
@@ -1104,7 +2043,7 @@
       "url": "https://arxiv.org/abs/2612.06302",
       "hfUrl": "https://huggingface.co/papers/2612.06302",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.04415",
@@ -1127,7 +2066,7 @@
       "pdf": "https://arxiv.org/pdf/2612.04415.pdf",
       "id": "arxiv:2612.04415",
       "source": "hf",
-      "upvotes": 4,
+      "upvotes": 5,
       "topics": [
         "Post-Training",
         "VLM Training",
@@ -1141,7 +2080,7 @@
       "url": "https://arxiv.org/abs/2612.04415",
       "hfUrl": "https://huggingface.co/papers/2612.04415",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-08T23:49:48.807642+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-01",
       "announceDate": "2026-12-04"
     },
@@ -1242,7 +2181,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05086",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.05086",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
@@ -1281,7 +2220,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04464",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.04464"
@@ -1326,7 +2265,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05524",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.05524",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
@@ -1372,7 +2311,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05163",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.05163",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
@@ -1412,7 +2351,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06137",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.06137",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
@@ -1447,7 +2386,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05783",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.05783"
@@ -1487,7 +2426,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04936",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.04936"
@@ -1551,7 +2490,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05986",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.05986",
       "submittedDate": "2026-12-04",
       "announceDate": "2026-12-04"
@@ -1571,7 +2510,7 @@
       "pdf": "https://arxiv.org/pdf/2612.05870.pdf",
       "id": "arxiv:2612.05870",
       "source": "arxiv",
-      "upvotes": 24,
+      "upvotes": 25,
       "topics": [
         "Evaluation",
         "Fine-tuning"
@@ -1582,7 +2521,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05870",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.05870"
@@ -1628,7 +2567,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04855",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.04855"
     },
     {
@@ -1671,7 +2610,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06285",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.06285"
     },
     {
@@ -1692,7 +2631,7 @@
       "announceDate": "2026-12-04",
       "id": "arxiv:2612.05662",
       "source": "arxiv",
-      "upvotes": 16,
+      "upvotes": 17,
       "topics": [
         "Evaluation"
       ],
@@ -1701,7 +2640,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05662",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.05662"
     },
     {
@@ -1738,7 +2677,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04657",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.04657",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-04"
@@ -1771,7 +2710,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04874",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.04874"
@@ -1801,7 +2740,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06003",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.06003"
@@ -1843,7 +2782,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05699",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.05699"
@@ -1875,7 +2814,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05288",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.05288"
@@ -1909,7 +2848,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05610",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.05610"
     },
     {
@@ -1943,10 +2882,43 @@
       ],
       "url": "https://arxiv.org/abs/2612.04946",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.04946",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
+    },
+    {
+      "pid": "2612.05657",
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "abstract": "Every coding agent runs a model inside a $\\mathit{harness}$, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how production coding-agent harnesses and their individual components affect cost and success rate, and examine where the harness adds cost and when it changes what a model can solve. We evaluate eight models in three production harnesses (Claude Code, Codex, Pi) on four benchmarks: SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1. For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude Fable 5 on Terminal-Bench 4.0, for example, Claude Code costs $2.1\\times$ as much as Pi, with no statistically detectable gap in success rate. Pi, with only four tools, is on the cost-success Pareto frontier on every benchmark. Models also perform competitively outside their provider's harness, often at a lower cost. Much of the extra cost comes from the system prompt, tool definitions, and accumulated context that the harness re-sends with every model call, including definitions of tools the model never calls. Success rates rarely differ significantly across harnesses. When they do, part of the gap comes from system-level features such as handling large image inputs. We also modify five components one at a time to isolate the effects of harness design choices. Enabling subagents in Codex, for instance, increases the cost by $3.0\\times$ on Terminal-Bench 2.0 without improving the success rate. HarnessTax is a step toward understanding how each harness component affects cost and success rate, and we hope it guides future research on what matters in a coding-agent harness.",
+      "date": "2026-12-04",
+      "authors": [
+        "Melissa Z. Pan",
+        "Shuo Yang",
+        "Negar Arabzadeh",
+        "Wei-Lin Chiang",
+        "Ion Stoica",
+        "Matei Zaharia"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.05657",
+      "pdf": "https://arxiv.org/pdf/2612.05657.pdf",
+      "id": "arxiv:2612.05657",
+      "source": "arxiv",
+      "upvotes": 7,
+      "topics": [
+        "Code Agent",
+        "Evaluation"
+      ],
+      "tags": [
+        "Code Agent",
+        "Evaluation"
+      ],
+      "url": "https://arxiv.org/abs/2612.05657",
+      "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
+      "submittedDate": "2026-12-03",
+      "announceDate": "2026-12-04",
+      "hfUrl": "https://huggingface.co/papers/2612.05657"
     },
     {
       "pid": "2612.06161",
@@ -1975,41 +2947,8 @@
       ],
       "url": "https://arxiv.org/abs/2612.06161",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.06161"
-    },
-    {
-      "pid": "2612.05657",
-      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
-      "abstract": "Every coding agent runs a model inside a $\\mathit{harness}$, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how production coding-agent harnesses and their individual components affect cost and success rate, and examine where the harness adds cost and when it changes what a model can solve. We evaluate eight models in three production harnesses (Claude Code, Codex, Pi) on four benchmarks: SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1. For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude Fable 5 on Terminal-Bench 4.0, for example, Claude Code costs $2.1\\times$ as much as Pi, with no statistically detectable gap in success rate. Pi, with only four tools, is on the cost-success Pareto frontier on every benchmark. Models also perform competitively outside their provider's harness, often at a lower cost. Much of the extra cost comes from the system prompt, tool definitions, and accumulated context that the harness re-sends with every model call, including definitions of tools the model never calls. Success rates rarely differ significantly across harnesses. When they do, part of the gap comes from system-level features such as handling large image inputs. We also modify five components one at a time to isolate the effects of harness design choices. Enabling subagents in Codex, for instance, increases the cost by $3.0\\times$ on Terminal-Bench 2.0 without improving the success rate. HarnessTax is a step toward understanding how each harness component affects cost and success rate, and we hope it guides future research on what matters in a coding-agent harness.",
-      "date": "2026-12-04",
-      "authors": [
-        "Melissa Z. Pan",
-        "Shuo Yang",
-        "Negar Arabzadeh",
-        "Wei-Lin Chiang",
-        "Ion Stoica",
-        "Matei Zaharia"
-      ],
-      "arxiv": "https://arxiv.org/abs/2612.05657",
-      "pdf": "https://arxiv.org/pdf/2612.05657.pdf",
-      "id": "arxiv:2612.05657",
-      "source": "arxiv",
-      "upvotes": 6,
-      "topics": [
-        "Code Agent",
-        "Evaluation"
-      ],
-      "tags": [
-        "Code Agent",
-        "Evaluation"
-      ],
-      "url": "https://arxiv.org/abs/2612.05657",
-      "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
-      "submittedDate": "2026-12-03",
-      "announceDate": "2026-12-04",
-      "hfUrl": "https://huggingface.co/papers/2612.05657"
     },
     {
       "pid": "2612.06293",
@@ -2067,7 +3006,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04831",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.04831"
@@ -2100,7 +3039,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04585",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.04585"
@@ -2133,7 +3072,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05419",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04",
       "hfUrl": "https://huggingface.co/papers/2612.05419"
@@ -2290,7 +3229,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05121",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-07",
       "announceDate": "2026-12-04"
     },
@@ -2519,7 +3458,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06141",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-11T11:08:43.045591+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-04",
       "announceDate": "2026-12-04"
     },
@@ -2555,7 +3494,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06105",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -3218,7 +4157,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05038",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -3591,7 +4530,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05815",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -3997,7 +4936,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04935",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -4865,7 +5804,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05871",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -7633,7 +8572,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05650",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -9210,7 +10149,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.07868",
       "firstSeenAt": "2026-12-07T08:53:32.057532+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.07165",
@@ -10267,7 +11206,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04915",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -10830,7 +11769,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05874",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -10897,7 +11836,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04850",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-03",
       "announceDate": "2026-12-04"
     },
@@ -10926,7 +11865,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04462",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-04"
     },
@@ -14188,7 +15127,7 @@
       "url": "https://arxiv.org/abs/2612.03216",
       "hfUrl": "https://huggingface.co/papers/2612.03216",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02557",
@@ -14229,7 +15168,7 @@
       "url": "https://arxiv.org/abs/2612.02557",
       "hfUrl": "https://huggingface.co/papers/2612.02557",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.04169",
@@ -14261,7 +15200,7 @@
       "url": "https://arxiv.org/abs/2612.04169",
       "hfUrl": "https://huggingface.co/papers/2612.04169",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.03306",
@@ -14293,7 +15232,7 @@
       "url": "https://arxiv.org/abs/2612.03306",
       "hfUrl": "https://huggingface.co/papers/2612.03306",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.03329",
@@ -14393,7 +15332,7 @@
       "url": "https://arxiv.org/abs/2612.03329",
       "hfUrl": "https://huggingface.co/papers/2612.03329",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.04177",
@@ -14425,7 +15364,7 @@
       "url": "https://arxiv.org/abs/2612.04177",
       "hfUrl": "https://huggingface.co/papers/2612.04177",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.04257",
@@ -14820,7 +15759,7 @@
       "url": "https://arxiv.org/abs/2612.04257",
       "hfUrl": "https://huggingface.co/papers/2612.04257",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.04334",
@@ -14855,7 +15794,7 @@
       "url": "https://arxiv.org/abs/2612.04334",
       "hfUrl": "https://huggingface.co/papers/2612.04334",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.03790",
@@ -14889,7 +15828,7 @@
       "url": "https://arxiv.org/abs/2612.03790",
       "hfUrl": "https://huggingface.co/papers/2612.03790",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.00215",
@@ -14924,7 +15863,7 @@
       "url": "https://arxiv.org/abs/2612.00215",
       "hfUrl": "https://huggingface.co/papers/2612.00215",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.04204",
@@ -14959,7 +15898,7 @@
       "url": "https://arxiv.org/abs/2612.04204",
       "hfUrl": "https://huggingface.co/papers/2612.04204",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02623",
@@ -14992,7 +15931,7 @@
       "url": "https://arxiv.org/abs/2612.02623",
       "hfUrl": "https://huggingface.co/papers/2612.02623",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.04274",
@@ -15021,7 +15960,7 @@
       "url": "https://arxiv.org/abs/2612.04274",
       "hfUrl": "https://huggingface.co/papers/2612.04274",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41228",
@@ -15091,7 +16030,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03411",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.03411",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-03"
@@ -15124,7 +16063,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04357",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.04357"
     },
     {
@@ -15163,7 +16102,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02821",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02821",
       "submittedDate": "2026-12-01",
       "announceDate": "2026-12-03"
@@ -15191,7 +16130,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02632",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02632",
       "submittedDate": "2026-12-01",
       "announceDate": "2026-12-03"
@@ -15245,7 +16184,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03822",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.03822"
     },
     {
@@ -15278,7 +16217,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.05284",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.05284"
     },
     {
@@ -15307,7 +16246,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04123",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.04123"
     },
     {
@@ -15346,7 +16285,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03336",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.03336"
     },
     {
@@ -15375,7 +16314,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02942",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02942",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-03"
@@ -15406,7 +16345,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03471",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.03471",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-03"
@@ -15464,7 +16403,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06090",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.06090"
     },
     {
@@ -15502,7 +16441,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02878",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02878",
       "submittedDate": "2026-12-01",
       "announceDate": "2026-12-03"
@@ -15546,7 +16485,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.04174",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.04174"
     },
     {
@@ -15585,7 +16524,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03065",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.03065",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-03"
@@ -15622,7 +16561,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06252",
       "firstSeenAt": "2026-12-04T15:21:09.933479+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.06252"
     },
     {
@@ -15648,7 +16587,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03183",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.03183"
     },
     {
@@ -15683,7 +16622,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03679",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.03679"
     },
     {
@@ -15749,7 +16688,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03691",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.03691"
     },
     {
@@ -16026,7 +16965,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06021",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.06646",
@@ -16958,7 +17897,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02741",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-01",
       "announceDate": "2026-12-03"
     },
@@ -21850,7 +22789,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02954",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-03"
     },
@@ -26130,7 +27069,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.06451",
       "firstSeenAt": "2026-12-07T08:53:32.057532+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41901",
@@ -26172,7 +27111,7 @@
       "url": "https://arxiv.org/abs/2611.41901",
       "hfUrl": "https://huggingface.co/papers/2611.41901",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02431",
@@ -26213,7 +27152,7 @@
       "url": "https://arxiv.org/abs/2612.02431",
       "hfUrl": "https://huggingface.co/papers/2612.02431",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02084",
@@ -26259,7 +27198,7 @@
       "url": "https://arxiv.org/abs/2612.02084",
       "hfUrl": "https://huggingface.co/papers/2612.02084",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.01413",
@@ -26316,7 +27255,7 @@
       "url": "https://arxiv.org/abs/2612.01413",
       "hfUrl": "https://huggingface.co/papers/2612.01413",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02452",
@@ -26358,7 +27297,7 @@
       "url": "https://arxiv.org/abs/2612.02452",
       "hfUrl": "https://huggingface.co/papers/2612.02452",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02403",
@@ -26398,7 +27337,7 @@
       "url": "https://arxiv.org/abs/2612.02403",
       "hfUrl": "https://huggingface.co/papers/2612.02403",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.00577",
@@ -26438,7 +27377,7 @@
       "url": "https://arxiv.org/abs/2612.00577",
       "hfUrl": "https://huggingface.co/papers/2612.00577",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.00862",
@@ -26478,7 +27417,7 @@
       "url": "https://arxiv.org/abs/2612.00862",
       "hfUrl": "https://huggingface.co/papers/2612.00862",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.00750",
@@ -26510,7 +27449,7 @@
       "url": "https://arxiv.org/abs/2612.00750",
       "hfUrl": "https://huggingface.co/papers/2612.00750",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.01153",
@@ -26541,7 +27480,7 @@
       "url": "https://arxiv.org/abs/2612.01153",
       "hfUrl": "https://huggingface.co/papers/2612.01153",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41797",
@@ -26578,7 +27517,7 @@
       "url": "https://arxiv.org/abs/2611.41797",
       "hfUrl": "https://huggingface.co/papers/2611.41797",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.01964",
@@ -26609,7 +27548,7 @@
       "url": "https://arxiv.org/abs/2612.01964",
       "hfUrl": "https://huggingface.co/papers/2612.01964",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02432",
@@ -26644,7 +27583,7 @@
       "url": "https://arxiv.org/abs/2612.02432",
       "hfUrl": "https://huggingface.co/papers/2612.02432",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02012",
@@ -26680,7 +27619,7 @@
       "url": "https://arxiv.org/abs/2612.02012",
       "hfUrl": "https://huggingface.co/papers/2612.02012",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02439",
@@ -26710,7 +27649,7 @@
       "url": "https://arxiv.org/abs/2612.02439",
       "hfUrl": "https://huggingface.co/papers/2612.02439",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41757",
@@ -26745,7 +27684,7 @@
       "url": "https://arxiv.org/abs/2611.41757",
       "hfUrl": "https://huggingface.co/papers/2611.41757",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "id": "arxiv:2611.38227",
@@ -26775,7 +27714,7 @@
         "Fine-tuning"
       ],
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02438",
@@ -26807,7 +27746,7 @@
       "url": "https://arxiv.org/abs/2612.02438",
       "hfUrl": "https://huggingface.co/papers/2612.02438",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.00917",
@@ -26844,7 +27783,7 @@
       "url": "https://arxiv.org/abs/2612.00917",
       "hfUrl": "https://huggingface.co/papers/2612.00917",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.00985",
@@ -26907,7 +27846,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.01618",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.01618"
     },
     {
@@ -26956,7 +27895,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02018",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02018"
     },
     {
@@ -27012,7 +27951,7 @@
       "announceDate": "2026-12-02",
       "id": "arxiv:2612.00568",
       "source": "arxiv",
-      "upvotes": 38,
+      "upvotes": 40,
       "topics": [
         "Post-Training",
         "LLM Training",
@@ -27025,7 +27964,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.00568",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.00568"
     },
     {
@@ -27067,7 +28006,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02290",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02290"
     },
     {
@@ -27127,7 +28066,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.00978",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.00978"
     },
     {
@@ -27160,7 +28099,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.00589",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.00589"
     },
     {
@@ -27203,8 +28142,51 @@
       ],
       "url": "https://arxiv.org/abs/2612.01540",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.01540"
+    },
+    {
+      "pid": "2612.01887",
+      "title": "ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement",
+      "abstract": "To adapt pretrained vision-language-action (VLA) policies to new environments, self-improvement methods train on rollouts collected by the policies themselves. Successful rollouts tend to come from cases the policy can already handle, leaving little direct supervision for challenging cases where it repeatedly fails. Some methods address these failures by directly correcting action trajectories, often requiring expert intervention or repeated queries to external models. To reduce the cost of policy correction, we introduce Reflective Visual Supervision for Embodied Policies (ReViSE), an iterative framework that co-trains a VLA policy on corrective vision-language examples from its own failed rollouts. A frontier vision-language model diagnoses failed rollouts offline and guides the annotation of what to manipulate, how to approach it, and how to interact with it under the original instruction. We co-train the policy on corrective VQA generated from failed rollouts and on action data from successful and instruction-relabeled failed rollouts, improving the shared backbone for action prediction. On LIBERO-PRO, ReViSE improves over three rounds and surpasses the strongest baseline by 8.40% under task perturbations at the same rollout budget. On real-world retail tasks, three iterations of ReViSE raise the success rate by 11.73% over rejection sampling fine-tuning.",
+      "date": "2026-12-02",
+      "authors": [
+        "Xiaoya Lu",
+        "Zhichao Wu",
+        "Sukai Wang",
+        "Zeren Chen",
+        "Wenyuan Xie",
+        "Feng Han",
+        "Runkun Ju",
+        "Xiaowei Cai",
+        "Chiming Liu",
+        "Lu Sheng",
+        "Wei Shan",
+        "Maoqing Yao",
+        "Jing Shao",
+        "Guanghui Ren"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.01887",
+      "pdf": "https://arxiv.org/pdf/2612.01887.pdf",
+      "submittedDate": "2026-12-01",
+      "announceDate": "2026-12-02",
+      "id": "arxiv:2612.01887",
+      "source": "arxiv",
+      "upvotes": 16,
+      "topics": [
+        "VLM Training",
+        "Fine-tuning",
+        "Reflection"
+      ],
+      "tags": [
+        "VLM Training",
+        "Fine-tuning",
+        "Reflection"
+      ],
+      "url": "https://arxiv.org/abs/2612.01887",
+      "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
+      "hfUrl": "https://huggingface.co/papers/2612.01887"
     },
     {
       "pid": "2612.00098",
@@ -27242,51 +28224,8 @@
       ],
       "url": "https://arxiv.org/abs/2612.00098",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.00098"
-    },
-    {
-      "pid": "2612.01887",
-      "title": "ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement",
-      "abstract": "To adapt pretrained vision-language-action (VLA) policies to new environments, self-improvement methods train on rollouts collected by the policies themselves. Successful rollouts tend to come from cases the policy can already handle, leaving little direct supervision for challenging cases where it repeatedly fails. Some methods address these failures by directly correcting action trajectories, often requiring expert intervention or repeated queries to external models. To reduce the cost of policy correction, we introduce Reflective Visual Supervision for Embodied Policies (ReViSE), an iterative framework that co-trains a VLA policy on corrective vision-language examples from its own failed rollouts. A frontier vision-language model diagnoses failed rollouts offline and guides the annotation of what to manipulate, how to approach it, and how to interact with it under the original instruction. We co-train the policy on corrective VQA generated from failed rollouts and on action data from successful and instruction-relabeled failed rollouts, improving the shared backbone for action prediction. On LIBERO-PRO, ReViSE improves over three rounds and surpasses the strongest baseline by 8.40% under task perturbations at the same rollout budget. On real-world retail tasks, three iterations of ReViSE raise the success rate by 11.73% over rejection sampling fine-tuning.",
-      "date": "2026-12-02",
-      "authors": [
-        "Xiaoya Lu",
-        "Zhichao Wu",
-        "Sukai Wang",
-        "Zeren Chen",
-        "Wenyuan Xie",
-        "Feng Han",
-        "Runkun Ju",
-        "Xiaowei Cai",
-        "Chiming Liu",
-        "Lu Sheng",
-        "Wei Shan",
-        "Maoqing Yao",
-        "Jing Shao",
-        "Guanghui Ren"
-      ],
-      "arxiv": "https://arxiv.org/abs/2612.01887",
-      "pdf": "https://arxiv.org/pdf/2612.01887.pdf",
-      "submittedDate": "2026-12-01",
-      "announceDate": "2026-12-02",
-      "id": "arxiv:2612.01887",
-      "source": "arxiv",
-      "upvotes": 15,
-      "topics": [
-        "VLM Training",
-        "Fine-tuning",
-        "Reflection"
-      ],
-      "tags": [
-        "VLM Training",
-        "Fine-tuning",
-        "Reflection"
-      ],
-      "url": "https://arxiv.org/abs/2612.01887",
-      "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
-      "hfUrl": "https://huggingface.co/papers/2612.01887"
     },
     {
       "pid": "2612.01173",
@@ -27315,7 +28254,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.01173",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.01173"
     },
     {
@@ -27347,7 +28286,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02425",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02425"
     },
     {
@@ -27376,7 +28315,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02208",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02208"
     },
     {
@@ -27404,7 +28343,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02421",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02421"
     },
     {
@@ -27446,7 +28385,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02298",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02298"
     },
     {
@@ -30592,7 +31531,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02052",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.02259",
@@ -30865,7 +31804,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02015",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.01252",
@@ -35618,7 +36557,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.03811",
       "firstSeenAt": "2026-12-04T04:49:04.912838+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2612.03729",
@@ -36551,7 +37490,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.02437",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.02437"
     },
     {
@@ -42500,7 +43439,7 @@
       "url": "https://arxiv.org/abs/2611.38800",
       "hfUrl": "https://huggingface.co/papers/2611.38800",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41434",
@@ -42570,7 +43509,7 @@
       "url": "https://arxiv.org/abs/2611.41434",
       "hfUrl": "https://huggingface.co/papers/2611.41434",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.38132",
@@ -42606,7 +43545,7 @@
       "url": "https://arxiv.org/abs/2611.38132",
       "hfUrl": "https://huggingface.co/papers/2611.38132",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-27",
       "announceDate": "2026-12-01"
     },
@@ -42646,7 +43585,7 @@
         "Multimodal Agent"
       ],
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41909",
@@ -42686,7 +43625,7 @@
       "url": "https://arxiv.org/abs/2611.41909",
       "hfUrl": "https://huggingface.co/papers/2611.41909",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.38268",
@@ -42744,7 +43683,7 @@
       "url": "https://arxiv.org/abs/2611.38268",
       "hfUrl": "https://huggingface.co/papers/2611.38268",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-27",
       "announceDate": "2026-12-01"
     },
@@ -42774,7 +43713,7 @@
       "url": "https://arxiv.org/abs/2611.41506",
       "hfUrl": "https://huggingface.co/papers/2611.41506",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41879",
@@ -42819,7 +43758,7 @@
       "url": "https://arxiv.org/abs/2611.41879",
       "hfUrl": "https://huggingface.co/papers/2611.41879",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.40926",
@@ -42882,7 +43821,7 @@
       "url": "https://arxiv.org/abs/2611.40926",
       "hfUrl": "https://huggingface.co/papers/2611.40926",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41224",
@@ -42914,7 +43853,7 @@
       "url": "https://arxiv.org/abs/2611.41224",
       "hfUrl": "https://huggingface.co/papers/2611.41224",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.39655",
@@ -42959,7 +43898,7 @@
       "url": "https://arxiv.org/abs/2611.39655",
       "hfUrl": "https://huggingface.co/papers/2611.39655",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.39988",
@@ -42987,7 +43926,7 @@
       "url": "https://arxiv.org/abs/2611.39988",
       "hfUrl": "https://huggingface.co/papers/2611.39988",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41446",
@@ -43021,7 +43960,7 @@
       "url": "https://arxiv.org/abs/2611.41446",
       "hfUrl": "https://huggingface.co/papers/2611.41446",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41277",
@@ -43058,7 +43997,7 @@
       "url": "https://arxiv.org/abs/2611.41277",
       "hfUrl": "https://huggingface.co/papers/2611.41277",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.39694",
@@ -43097,7 +44036,7 @@
       "url": "https://arxiv.org/abs/2611.39694",
       "hfUrl": "https://huggingface.co/papers/2611.39694",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41846",
@@ -43144,7 +44083,7 @@
       "url": "https://arxiv.org/abs/2611.41846",
       "hfUrl": "https://huggingface.co/papers/2611.41846",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.40544",
@@ -43178,7 +44117,7 @@
       "url": "https://arxiv.org/abs/2611.40544",
       "hfUrl": "https://huggingface.co/papers/2611.40544",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.40240",
@@ -43586,7 +44525,7 @@
       "url": "https://arxiv.org/abs/2611.40240",
       "hfUrl": "https://huggingface.co/papers/2611.40240",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "id": "arxiv:2611.38946",
@@ -43683,7 +44622,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.41659",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.41659"
     },
     {
@@ -43709,7 +44648,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.00725",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.00725"
     },
     {
@@ -43751,7 +44690,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40972",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40972",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01"
@@ -43771,7 +44710,7 @@
       "pdf": "https://arxiv.org/pdf/2611.39858.pdf",
       "id": "arxiv:2611.39858",
       "source": "arxiv",
-      "upvotes": 46,
+      "upvotes": 47,
       "topics": [
         "VLM Training",
         "Reasoning",
@@ -43784,7 +44723,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.39858",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.39858",
       "submittedDate": "2026-11-29",
       "announceDate": "2026-12-01"
@@ -43822,7 +44761,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40933",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40933",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01"
@@ -43887,7 +44826,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.38972",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.38972",
       "submittedDate": "2026-11-28",
       "announceDate": "2026-12-01"
@@ -43968,7 +44907,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40962",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40962",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01"
@@ -44017,7 +44956,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40816",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-01",
       "announceDate": "2026-12-01",
       "hfUrl": "https://huggingface.co/papers/2611.40816"
@@ -44059,7 +44998,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.38050",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.38050",
       "submittedDate": "2026-12-01",
       "announceDate": "2026-12-01"
@@ -44108,7 +45047,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40817",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-12-01",
       "announceDate": "2026-12-01",
       "hfUrl": "https://huggingface.co/papers/2611.40817"
@@ -44147,7 +45086,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40627",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01",
       "hfUrl": "https://huggingface.co/papers/2611.40627"
@@ -44184,7 +45123,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40610",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40610",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01"
@@ -44226,7 +45165,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.41408",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.41408"
     },
     {
@@ -44261,7 +45200,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.39434",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.39434",
       "submittedDate": "2026-11-29",
       "announceDate": "2026-12-01"
@@ -44294,7 +45233,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40397",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40397",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01"
@@ -44394,7 +45333,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.39516",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-29",
       "announceDate": "2026-12-01",
       "hfUrl": "https://huggingface.co/papers/2611.39516"
@@ -44435,7 +45374,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.00957",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.00957"
     },
     {
@@ -44468,7 +45407,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40408",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40408",
       "submittedDate": "2026-12-02",
       "announceDate": "2026-12-01"
@@ -44499,7 +45438,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40814",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40814",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01"
@@ -44547,7 +45486,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.41292",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.41292"
     },
     {
@@ -44577,92 +45516,10 @@
       ],
       "url": "https://arxiv.org/abs/2611.40798",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40798",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01"
-    },
-    {
-      "pid": "2611.40797",
-      "title": "Exceeding Structural Pruning for Diffusion Transformers without Training",
-      "abstract": "Modern generative models are getting better, which is normally accompanied by parameter up-scaling that gradually increases the deployment difficulty. Structural pruning is an effective solution to mitigate this issue but it often requires costly post-pruning recovery training (distillation or even further fine-tuning). To this end, we present XSP, a very efficient diffusion transformer-based structural compression framework. In this framework, we utilize a low-rank approximation to significantly reduce the AdaLN module parameters by 98.2%. We propose a dynamic programming-based heterogeneous pruning architecture determination for FFNs. We devise a local least-squares reconstruction-based weight recovery for lightning-fast parameter adaptation for pruned attention heads and FFNs. Without regular gradient-descent-based recovery training which is necessary in existing methods, our method achieves the most competitive results under a pruning ratio of up to 50%. On the Qwen-Image 1.0 pruning task, XSP ranks first on three out of five benchmarks. We also apply it to the recently open-sourced MiniMax-H3-Image (33B), where we obtain a 50%-pruned 16B model with negligible quality drop and no performance degradation according to the benchmarks. We hope XSP establishes a strong baseline for the pruning research community.",
-      "date": "2026-12-01",
-      "authors": [
-        "Peizhen Zhang",
-        "Ziang Wu",
-        "Yang Li",
-        "Shuai Shao",
-        "Miles Yang",
-        "Zhao Zhong"
-      ],
-      "arxiv": "https://arxiv.org/abs/2611.40797",
-      "pdf": "https://arxiv.org/pdf/2611.40797.pdf",
-      "id": "arxiv:2611.40797",
-      "source": "arxiv",
-      "upvotes": 8,
-      "topics": [
-        "Evaluation",
-        "Fine-tuning"
-      ],
-      "tags": [
-        "Evaluation",
-        "Fine-tuning"
-      ],
-      "url": "https://arxiv.org/abs/2611.40797",
-      "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
-      "submittedDate": "2026-11-30",
-      "announceDate": "2026-12-01",
-      "hfUrl": "https://huggingface.co/papers/2611.40797"
-    },
-    {
-      "pid": "2612.01893",
-      "title": "KnowinAgent-for-RoboDojo Technical Report",
-      "abstract": "We present KnowinAgent-for-RoboDojo (KARD), an embodied-agent harness for bimanual manipulation built around a fixed vision-language model (VLM) without demonstrations or weight updates. A coding agent controls both arms through short Python programs with immediate outcome checks, delegating fine contact alignment to a local agent under explicit step and motion limits. During scored practice, the agent edits instructions and Python helpers through interaction; cross-run review removes scene-specific coordinates and angles before freezing the skill for testing. At test time, active wrist views and calibrated 3D tools estimate object poses from RGB images alone, while stage budgets and home-return checks bound recovery. In local evaluation across 270 RoboDojo episodes (54 task variants), the RSI version of KARD with GPT-6 Astra achieves a mean score of 87.60/100 (82.8% success rate) from a median of two practice episodes and reuses standard-layout skills unmodified on 11 of 12 randomized variants. Without demonstrations, KARD also achieves 95.0% average success across 10 RoboTwin 2.0 tasks and improves the open-weight Qwen3.8-Flash-Next on RoboDojo from 31.4 to 36.8. Physical trials demonstrate online correction under grasp slip, transparent-object depth failure, and occlusion.",
-      "date": "2026-12-01",
-      "authors": [
-        "Chunyang Zhang",
-        "Chenxu Wang",
-        "Yehang Zhang",
-        "Haojian Huang",
-        "Wenqian Li",
-        "Dan Qiao",
-        "Zhenqiu Zhou",
-        "Ruize Gao",
-        "Binghui Xie",
-        "Peiran Dong",
-        "Yingjie Xu",
-        "Leyi Wu",
-        "Bohan Zhou",
-        "Shiyuan Deng",
-        "Haozhi Wang",
-        "Han Yang",
-        "Chunchun Yang",
-        "Yangkai Wei",
-        "Tianyi Zhang",
-        "Kaiwen Zhou",
-        "Zexi Li",
-        "Yinchuan Li"
-      ],
-      "arxiv": "https://arxiv.org/abs/2612.01893",
-      "pdf": "https://arxiv.org/pdf/2612.01893.pdf",
-      "id": "arxiv:2612.01893",
-      "source": "arxiv",
-      "upvotes": 6,
-      "topics": [
-        "VLM Training",
-        "Code Agent",
-        "Alignment"
-      ],
-      "tags": [
-        "VLM Training",
-        "Code Agent",
-        "Alignment"
-      ],
-      "url": "https://arxiv.org/abs/2612.01893",
-      "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
-      "hfUrl": "https://huggingface.co/papers/2612.01893"
     },
     {
       "pid": "2611.40844",
@@ -44742,7 +45599,7 @@
       "pdf": "https://arxiv.org/pdf/2611.40844.pdf",
       "id": "arxiv:2611.40844",
       "source": "arxiv",
-      "upvotes": 6,
+      "upvotes": 8,
       "topics": [
         "Reasoning",
         "Evaluation"
@@ -44753,10 +45610,92 @@
       ],
       "url": "https://arxiv.org/abs/2611.40844",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01",
       "hfUrl": "https://huggingface.co/papers/2611.40844"
+    },
+    {
+      "pid": "2611.40797",
+      "title": "Exceeding Structural Pruning for Diffusion Transformers without Training",
+      "abstract": "Modern generative models are getting better, which is normally accompanied by parameter up-scaling that gradually increases the deployment difficulty. Structural pruning is an effective solution to mitigate this issue but it often requires costly post-pruning recovery training (distillation or even further fine-tuning). To this end, we present XSP, a very efficient diffusion transformer-based structural compression framework. In this framework, we utilize a low-rank approximation to significantly reduce the AdaLN module parameters by 98.2%. We propose a dynamic programming-based heterogeneous pruning architecture determination for FFNs. We devise a local least-squares reconstruction-based weight recovery for lightning-fast parameter adaptation for pruned attention heads and FFNs. Without regular gradient-descent-based recovery training which is necessary in existing methods, our method achieves the most competitive results under a pruning ratio of up to 50%. On the Qwen-Image 1.0 pruning task, XSP ranks first on three out of five benchmarks. We also apply it to the recently open-sourced MiniMax-H3-Image (33B), where we obtain a 50%-pruned 16B model with negligible quality drop and no performance degradation according to the benchmarks. We hope XSP establishes a strong baseline for the pruning research community.",
+      "date": "2026-12-01",
+      "authors": [
+        "Peizhen Zhang",
+        "Ziang Wu",
+        "Yang Li",
+        "Shuai Shao",
+        "Miles Yang",
+        "Zhao Zhong"
+      ],
+      "arxiv": "https://arxiv.org/abs/2611.40797",
+      "pdf": "https://arxiv.org/pdf/2611.40797.pdf",
+      "id": "arxiv:2611.40797",
+      "source": "arxiv",
+      "upvotes": 8,
+      "topics": [
+        "Evaluation",
+        "Fine-tuning"
+      ],
+      "tags": [
+        "Evaluation",
+        "Fine-tuning"
+      ],
+      "url": "https://arxiv.org/abs/2611.40797",
+      "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
+      "submittedDate": "2026-11-30",
+      "announceDate": "2026-12-01",
+      "hfUrl": "https://huggingface.co/papers/2611.40797"
+    },
+    {
+      "pid": "2612.01893",
+      "title": "KnowinAgent-for-RoboDojo Technical Report",
+      "abstract": "We present KnowinAgent-for-RoboDojo (KARD), an embodied-agent harness for bimanual manipulation built around a fixed vision-language model (VLM) without demonstrations or weight updates. A coding agent controls both arms through short Python programs with immediate outcome checks, delegating fine contact alignment to a local agent under explicit step and motion limits. During scored practice, the agent edits instructions and Python helpers through interaction; cross-run review removes scene-specific coordinates and angles before freezing the skill for testing. At test time, active wrist views and calibrated 3D tools estimate object poses from RGB images alone, while stage budgets and home-return checks bound recovery. In local evaluation across 270 RoboDojo episodes (54 task variants), the RSI version of KARD with GPT-6 Astra achieves a mean score of 87.60/100 (82.8% success rate) from a median of two practice episodes and reuses standard-layout skills unmodified on 11 of 12 randomized variants. Without demonstrations, KARD also achieves 95.0% average success across 10 RoboTwin 2.0 tasks and improves the open-weight Qwen3.8-Flash-Next on RoboDojo from 31.4 to 36.8. Physical trials demonstrate online correction under grasp slip, transparent-object depth failure, and occlusion.",
+      "date": "2026-12-01",
+      "authors": [
+        "Chunyang Zhang",
+        "Chenxu Wang",
+        "Yehang Zhang",
+        "Haojian Huang",
+        "Wenqian Li",
+        "Dan Qiao",
+        "Zhenqiu Zhou",
+        "Ruize Gao",
+        "Binghui Xie",
+        "Peiran Dong",
+        "Yingjie Xu",
+        "Leyi Wu",
+        "Bohan Zhou",
+        "Shiyuan Deng",
+        "Haozhi Wang",
+        "Han Yang",
+        "Chunchun Yang",
+        "Yangkai Wei",
+        "Tianyi Zhang",
+        "Kaiwen Zhou",
+        "Zexi Li",
+        "Yinchuan Li"
+      ],
+      "arxiv": "https://arxiv.org/abs/2612.01893",
+      "pdf": "https://arxiv.org/pdf/2612.01893.pdf",
+      "id": "arxiv:2612.01893",
+      "source": "arxiv",
+      "upvotes": 6,
+      "topics": [
+        "VLM Training",
+        "Code Agent",
+        "Alignment"
+      ],
+      "tags": [
+        "VLM Training",
+        "Code Agent",
+        "Alignment"
+      ],
+      "url": "https://arxiv.org/abs/2612.01893",
+      "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
+      "hfUrl": "https://huggingface.co/papers/2612.01893"
     },
     {
       "pid": "2611.41695",
@@ -44793,7 +45732,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.41695",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.41695"
     },
     {
@@ -44822,7 +45761,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40377",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01",
       "hfUrl": "https://huggingface.co/papers/2611.40377"
@@ -44878,7 +45817,7 @@
       ],
       "url": "https://arxiv.org/abs/2612.01730",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2612.01730"
     },
     {
@@ -44906,7 +45845,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.41874",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.41874"
     },
     {
@@ -46516,7 +47455,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.38421",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-28",
       "announceDate": "2026-12-01"
     },
@@ -53337,7 +54276,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40368",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-30",
       "announceDate": "2026-12-01"
     },
@@ -54402,7 +55341,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.38925",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-28",
       "announceDate": "2026-12-01"
     },
@@ -55814,7 +56753,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.41836",
       "firstSeenAt": "2026-12-03T03:03:02.064867+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.41182",
@@ -59490,7 +60429,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36464",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.36464"
     },
     {
@@ -59526,7 +60465,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37452",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.37452"
     },
     {
@@ -59566,7 +60505,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37932",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.37932"
     },
     {
@@ -59620,7 +60559,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36706",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.36706"
     },
     {
@@ -59660,7 +60599,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36517",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.36517"
     },
     {
@@ -59695,7 +60634,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37943",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.37943"
     },
     {
@@ -59737,7 +60676,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.35062",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.35062"
     },
     {
@@ -59770,7 +60709,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40295",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.40295"
     },
     {
@@ -59806,7 +60745,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37952",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.37952"
     },
     {
@@ -59875,7 +60814,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.35529",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.35529"
     },
     {
@@ -59907,7 +60846,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37640",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.37640"
     },
     {
@@ -59959,7 +60898,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37727",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.37727"
     },
     {
@@ -59992,7 +60931,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36487",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.36487"
     },
     {
@@ -60031,7 +60970,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.35456",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.35456"
     },
     {
@@ -60063,7 +61002,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.35460",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.35460"
     },
     {
@@ -60100,7 +61039,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36315",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.36315"
     },
     {
@@ -60129,7 +61068,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36109",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.36109"
     },
     {
@@ -60208,7 +61147,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36206",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.36206"
     },
     {
@@ -60337,7 +61276,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.35928",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.35928"
     },
     {
@@ -60502,7 +61441,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37825",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.37825"
     },
     {
@@ -60564,7 +61503,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36977",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.36977"
     },
     {
@@ -63466,7 +64405,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.35868",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.36134",
@@ -64631,7 +65570,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37751",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-04T22:47:53.761567+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.36143",
@@ -66268,7 +67207,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.36894",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-04T22:47:53.761567+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.36831",
@@ -71964,7 +72903,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.40769",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.40282",
@@ -78981,7 +79920,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.37909",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.35475",
@@ -79653,7 +80592,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.39353",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.39353"
     },
     {
@@ -79684,7 +80623,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.39488",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.39488"
     },
     {
@@ -79732,7 +80671,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.39809",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.39809"
     },
     {
@@ -79808,7 +80747,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.39431",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.39431"
     },
     {
@@ -81181,7 +82120,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.39249",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.39249"
     },
     {
@@ -82121,7 +83060,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.38866",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.38866"
     },
     {
@@ -84352,7 +85291,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.38760",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-05T18:25:54.111631+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.38759",
@@ -85032,7 +85971,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.38151",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.38151"
     },
     {
@@ -86575,7 +87514,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.38333",
       "firstSeenAt": "2026-12-01T06:06:47.256576+00:00",
-      "lastSeenAt": "2026-12-04T22:47:53.761567+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.38305",
@@ -87833,7 +88772,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.34115",
       "firstSeenAt": "2026-11-26T03:49:01.022152+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-25",
       "announceDate": "2026-11-26",
       "hfUrl": "https://huggingface.co/papers/2611.34115"
@@ -87945,7 +88884,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.34397",
       "firstSeenAt": "2026-11-26T17:19:19.792786+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.34397"
     },
     {
@@ -87980,7 +88919,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.35793",
       "firstSeenAt": "2026-11-30T14:20:02.684454+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.35793"
     },
     {
@@ -88079,7 +89018,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.34067",
       "firstSeenAt": "2026-11-26T03:49:01.022152+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-25",
       "announceDate": "2026-11-26",
       "hfUrl": "https://huggingface.co/papers/2611.34067"
@@ -88115,7 +89054,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.33165",
       "firstSeenAt": "2026-11-26T17:19:19.792786+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.33165"
     },
     {
@@ -88220,7 +89159,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.34292",
       "firstSeenAt": "2026-11-26T03:49:01.022152+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-11-25",
       "announceDate": "2026-11-26",
       "hfUrl": "https://huggingface.co/papers/2611.34292"
@@ -98957,7 +99896,7 @@
       "url": "https://arxiv.org/abs/2611.32884",
       "hfUrl": "https://huggingface.co/papers/2611.32884",
       "firstSeenAt": "2026-11-25T09:06:44.811225+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.31358",
@@ -99795,7 +100734,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.32622",
       "firstSeenAt": "2026-11-25T09:06:44.811225+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.32622"
     },
     {
@@ -99880,7 +100819,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.34778",
       "firstSeenAt": "2026-11-26T17:19:19.792786+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.34778"
     },
     {
@@ -100098,7 +101037,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.31891",
       "firstSeenAt": "2026-11-25T09:06:44.811225+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.31891"
     },
     {
@@ -100225,7 +101164,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.32828",
       "firstSeenAt": "2026-11-25T09:06:44.811225+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.32828"
     },
     {
@@ -109571,7 +110510,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.31338",
       "firstSeenAt": "2026-11-25T09:06:44.811225+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.31275",
@@ -113912,7 +114851,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.28878",
       "firstSeenAt": "2026-11-25T00:11:26.627057+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.28878"
     },
     {
@@ -113992,7 +114931,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.33144",
       "firstSeenAt": "2026-11-25T09:06:44.811225+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.33144"
     },
     {
@@ -114689,7 +115628,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.28836",
       "firstSeenAt": "2026-11-25T00:11:26.627057+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.28836"
     },
     {
@@ -116206,7 +117145,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.31185",
       "firstSeenAt": "2026-11-25T00:11:26.627057+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.29154",
@@ -116856,7 +117795,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.29305",
       "firstSeenAt": "2026-11-25T00:11:26.627057+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.28711",
@@ -119643,7 +120582,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.30145",
       "firstSeenAt": "2026-11-25T00:11:26.627057+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.30022",
@@ -120266,7 +121205,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.31894",
       "firstSeenAt": "2026-11-25T09:06:44.811225+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.31876",
@@ -141322,7 +142261,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.27710",
       "firstSeenAt": "2026-11-23T13:53:05.064015+00:00",
-      "lastSeenAt": "2026-11-27T23:46:45.949430+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.26942",
@@ -156493,7 +157432,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.25509",
       "firstSeenAt": "2026-11-20T12:08:50.203339+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.25509"
     },
     {
@@ -156526,7 +157465,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.24892",
       "firstSeenAt": "2026-11-19T12:10:06.196206+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.24892"
     },
     {
@@ -156828,7 +157767,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.24025",
       "firstSeenAt": "2026-11-19T12:10:06.196206+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2611.24025"
     },
     {
@@ -178451,7 +179390,7 @@
       "url": "https://arxiv.org/abs/2611.21072",
       "hfUrl": "https://huggingface.co/papers/2611.21072",
       "firstSeenAt": "2026-11-17T16:37:15.610326+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.21003",
@@ -222157,7 +223096,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.14511",
       "firstSeenAt": "2026-11-11T07:04:06.999555+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.13393",
@@ -252871,7 +253810,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.09090",
       "firstSeenAt": "2026-11-09T12:06:28.736921+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.08905",
@@ -269015,7 +269954,7 @@
       ],
       "url": "https://arxiv.org/abs/2611.06553",
       "firstSeenAt": "2026-11-05T11:29:27.166505+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2611.06149",
@@ -340082,7 +341021,7 @@
       ],
       "url": "https://arxiv.org/abs/2610.37599",
       "firstSeenAt": "2026-10-28T10:03:19.724179+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "hfUrl": "https://huggingface.co/papers/2610.37599"
     },
     {
@@ -495142,6 +496081,33 @@
       "lastSeenAt": "2026-10-15T21:45:07.089521+00:00"
     },
     {
+      "pid": "2610.15513",
+      "title": "REPRO: Reflective Evolutionary Prompt Optimizer for Automated LLM Red-Teaming",
+      "abstract": "Safety-aligned large language models (LLMs) remain vulnerable to adversarial prompts that bypass their safety training. Existing automated red-teaming methods either require privileged access unavailable in production, rely on manually engineered per-model templates, or optimize a single objective without population-level diversity. We present REPRO (Reflective Evolutionary Prompt Optimization), a pure black-box framework that discovers adversarial prompts through evolutionary optimization driven entirely by a compressed open-weight 7B reflective model on a single consumer GPU. REPRO introduces two mechanisms absent from prior work, both isolated in a component ablation: semantic crossover, an LLM-guided multi-parent recombination operator, and Bayesian strategy selection via Thompson Sampling informed by structured failure analysis.   We catalog REPRO's behavior on AdvBench, JailbreakBench, and HarmBench across 36 target models from 11 families, including GPT-5-nano, Claude-3.5-Sonnet, Gemini-2.5-Pro, and Grok-4.1. Under our protocol REPRO reaches 100\\% attack success rate (ASR) on every evaluated target in a single turn, at a median of 24 target queries per behavior. Two properties of the protocol qualify that figure. The judge scoring candidates during optimization also produces the reported ASR, and search halts when it accepts, so ASR reports whether search succeeded within the iteration budget rather than success at a fixed budget. All baseline figures are transcribed from their original papers, which use different judges, budgets, and model versions. We therefore present this as a catalog of model coverage under one protocol rather than a head-to-head ranking, and develop both qualifications in the paper.",
+      "date": "2026-10-14",
+      "authors": [
+        "Abrar Alotaibi",
+        "Moataz Ahmed"
+      ],
+      "arxiv": "https://arxiv.org/abs/2610.15513",
+      "pdf": "https://arxiv.org/pdf/2610.15513.pdf",
+      "submittedDate": "2026-10-11",
+      "announceDate": "2026-10-14",
+      "id": "arxiv:2610.15513",
+      "source": "arxiv",
+      "upvotes": 0,
+      "topics": [
+        "Agent Safety",
+        "Evaluation"
+      ],
+      "tags": [
+        "Agent Safety"
+      ],
+      "url": "https://arxiv.org/abs/2610.15513",
+      "firstSeenAt": "2026-10-14T12:21:42.644378+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
+    },
+    {
       "pid": "2610.16133",
       "title": "Query Your Way Out: Benchmarking Multi-Turn Knowledge Reasoning through Generalized Puzzle Solving",
       "abstract": "Puzzles offer a natural testbed for Large Language Models (LLMs) reasoning because they pose verifiable goals under partial information and require multi-step decisions to reach a solution. However, existing puzzle benchmarks typically focus on narrow environments with rigid mechanics and tightly constrained solution targets. To bridge this gap, we introduce the Active Probing Benchmark (APB), which generalizes puzzle-solving by casting concept identification as an interactive reasoning task that integrates specialized knowledge assessment into the puzzle setting. Specifically, APB evaluates whether models can acquire information via multi-turn active probing and inference to pinpoint 960 target concepts of specialized difficulty across eight diverse academic domains. Our evaluation reveals a counter-intuitive phenomenon: most open-source reasoning models significantly underperform their standard instruction counterparts. This finding suggests that in interactive settings, these models struggle to leverage procedural reasoning to reliably access and apply specialized domain knowledge. Beyond these empirical insights, APB provides a scalable pipeline for generating benchmarks that probe knowledge reasoning under interaction across diverse settings.",
@@ -504362,32 +505328,6 @@
         "LLM Training"
       ],
       "url": "https://arxiv.org/abs/2610.15761",
-      "firstSeenAt": "2026-10-14T12:21:42.644378+00:00",
-      "lastSeenAt": "2026-10-15T21:45:07.089521+00:00"
-    },
-    {
-      "pid": "2610.15513",
-      "title": "REPRO: Reflective Evolutionary Prompt Optimizer for Automated LLM Red-Teaming",
-      "abstract": "Safety-aligned large language models (LLMs) remain vulnerable to adversarial prompts that bypass their safety training. Existing automated red-teaming methods either require privileged access unavailable in production, rely on manually engineered per-model templates, or optimize a single objective without population-level diversity. We present REPRO (Reflective Evolutionary Prompt Optimization), a pure black-box framework that discovers adversarial prompts through evolutionary optimization driven entirely by a compressed open-weight 7B reflective model on a single consumer GPU. REPRO introduces two mechanisms absent from prior work, both isolated in a component ablation: semantic crossover, an LLM-guided multi-parent recombination operator, and Bayesian strategy selection via Thompson Sampling informed by structured failure analysis.   We catalog REPRO's behavior on AdvBench, JailbreakBench, and HarmBench across 36 target models from 11 families, including GPT-5-nano, Claude-3.5-Sonnet, Gemini-2.5-Pro, and Grok-4.1. Under our protocol REPRO reaches 100\\% attack success rate (ASR) on every evaluated target in a single turn, at a median of 24 target queries per behavior. Two properties of the protocol qualify that figure. The judge scoring candidates during optimization also produces the reported ASR, and search halts when it accepts, so ASR reports whether search succeeded within the iteration budget rather than success at a fixed budget. All baseline figures are transcribed from their original papers, which use different judges, budgets, and model versions. We therefore present this as a catalog of model coverage under one protocol rather than a head-to-head ranking, and develop both qualifications in the paper.",
-      "date": "2026-10-14",
-      "authors": [
-        "Abrar Alotaibi",
-        "Moataz Ahmed"
-      ],
-      "arxiv": "https://arxiv.org/abs/2610.15513",
-      "pdf": "https://arxiv.org/pdf/2610.15513.pdf",
-      "submittedDate": "2026-10-11",
-      "announceDate": "2026-10-14",
-      "id": "arxiv:2610.15513",
-      "source": "arxiv",
-      "upvotes": 0,
-      "topics": [
-        "Agent Safety"
-      ],
-      "tags": [
-        "Agent Safety"
-      ],
-      "url": "https://arxiv.org/abs/2610.15513",
       "firstSeenAt": "2026-10-14T12:21:42.644378+00:00",
       "lastSeenAt": "2026-10-15T21:45:07.089521+00:00"
     },
@@ -529581,7 +530521,7 @@
       ],
       "url": "https://arxiv.org/abs/2610.10859",
       "firstSeenAt": "2026-10-09T01:27:54.563218+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00",
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00",
       "submittedDate": "2026-10-07",
       "announceDate": "2026-10-09"
     },
@@ -636833,7 +637773,7 @@
       ],
       "url": "https://arxiv.org/abs/2609.36570",
       "firstSeenAt": "2026-09-30T05:56:09.327356+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2609.37104",
@@ -816305,7 +817245,7 @@
       ],
       "url": "https://arxiv.org/abs/2609.14079",
       "firstSeenAt": "2026-09-15T21:45:08.092654+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2609.13663",
@@ -870996,7 +871936,7 @@
       ],
       "url": "https://arxiv.org/abs/2609.04975",
       "firstSeenAt": "2026-09-07T05:12:25.310359+00:00",
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "pid": "2609.05408",
@@ -1037303,7 +1038243,7 @@
       ],
       "firstSeenAt": "1970-01-01T00:00:00+00:00",
       "firstSeenAtEstimated": true,
-      "lastSeenAt": "2026-12-13T13:51:00.213890+00:00"
+      "lastSeenAt": "2026-12-14T05:58:45.601438+00:00"
     },
     {
       "id": "arxiv:2607.24313",
