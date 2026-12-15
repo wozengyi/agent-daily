@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-15T02:36:17.853013+00:00",
-  "archiveTotal": 39552,
+  "generatedAt": "2026-12-15T23:46:57.893146+00:00",
+  "archiveTotal": 39549,
   "topicCounts": {
     "Planning": 2863,
-    "Code Agent": 1665,
-    "Evaluation": 21835,
+    "Code Agent": 1664,
+    "Evaluation": 21834,
     "Alignment": 5048,
-    "LLM Training": 5077,
+    "LLM Training": 5076,
     "World Model": 894,
     "VLM Training": 3625,
     "Reasoning": 10098,
@@ -15,11 +15,11 @@
     "Agent Safety": 3059,
     "Multi-Agent": 3754,
     "Interpretability": 1292,
-    "Post-Training": 4110,
+    "Post-Training": 4109,
     "Agentic RAG": 1788,
     "Agentic Search": 2459,
     "Hallucination": 1571,
-    "RL for LLM": 1898,
+    "RL for LLM": 1897,
     "Data Engine": 776,
     "Agent Framework": 1114,
     "Reflection": 1423,
@@ -33,7 +33,7 @@
   "years": [
     {
       "year": "2026",
-      "count": 36252,
+      "count": 36249,
       "months": [
         {
           "month": "2026-12",
@@ -41,7 +41,7 @@
         },
         {
           "month": "2026-11",
-          "count": 8396
+          "count": 8394
         },
         {
           "month": "2026-10",
@@ -53,7 +53,7 @@
         },
         {
           "month": "2026-08",
-          "count": 3818
+          "count": 3817
         },
         {
           "month": "2026-07",
